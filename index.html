@@ -162,7 +162,10 @@ p{margin:0 0 1em;max-width:62ch}
 .timeline li::after{content:"";position:absolute;top:2px;left:0;width:16px;height:16px;border-radius:50%;background:var(--utc-gold);box-shadow:0 0 0 4px var(--navy)}
 .t-year{font-family:var(--display);font-size:clamp(26px,6vw,34px);color:var(--old-gold);margin:0 0 8px;max-width:none}
 .timeline li p{font-size:17px;margin:0;color:var(--text)}
-.swipe-note{font-size:14px;color:var(--text-soft);margin:6px 0 0}
+.swipe-note{display:flex;align-items:center;gap:10px;margin:0 0 18px;padding:8px 16px;background:none;border:2px solid rgba(201,162,74,.55);border-radius:999px;font-weight:600;font-size:15px;color:var(--old-gold);cursor:pointer;transition:opacity .4s ease}
+.swipe-arrow{flex:none;animation:nudge 1.4s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}
+.swipe-note.done{opacity:0;pointer-events:none}
 @media (min-width:1000px){.swipe-note{display:none}}
 
 /* Photos from Instagram */
@@ -428,6 +431,7 @@ p{margin:0 0 1em;max-width:62ch}
   <section class="section knit seam" id="story">
     <div class="wrap">
       <h2>Our story</h2>
+      <button class="swipe-note" type="button" id="swipeNote">Swipe to see more <svg class="swipe-arrow" viewBox="0 0 28 12" width="28" height="12" aria-hidden="true"><path d="M1 6h24M20 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <ol class="timeline">
         <li><p class="t-year">1868</p><p>Pi Kappa Alpha is founded on March 1 at the University of Virginia.</p></li>
         <li><p class="t-year">1920s</p><p>Our chapter starts at UTC as Alpha Lambda Tau.</p></li>
@@ -435,7 +439,6 @@ p{margin:0 0 1em;max-width:62ch}
         <li><p class="t-year">1970s and 80s</p><p>The chapter loses its original home, the Yellow Deli house in Fort Wood.</p></li>
         <li><p class="t-year">Today</p><p>Alumni support builds our new house, the only fraternity house on sorority row. PIKE now has 225 active chapters, and UTC is one of them.</p></li>
       </ol>
-      <p class="swipe-note">Swipe to see more</p>
     </div>
   </section>
 
@@ -628,6 +631,12 @@ panelWrap.addEventListener("touchend", e => {
   }
   sx = sy = null;
 });
+
+/* Timeline: the swipe button moves one card over and hides at the end */
+const timeline = document.querySelector(".timeline");
+const swipeNote = document.getElementById("swipeNote");
+swipeNote.addEventListener("click", () => timeline.scrollBy({ left: timeline.clientWidth * 0.8, behavior: reduceMotion ? "auto" : "smooth" }));
+timeline.addEventListener("scroll", () => swipeNote.classList.toggle("done", timeline.scrollLeft + timeline.clientWidth >= timeline.scrollWidth - 8), {passive:true});
 
 /* FAQ */
 document.querySelectorAll(".faq-q").forEach(q => {
