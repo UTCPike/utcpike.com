@@ -9,10 +9,10 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23112E51'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-weight='900' font-size='30' fill='%237A1E33' stroke='%23C9A24A' stroke-width='2'%3E%CE%A0%CE%9A%CE%91%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://utcpike.com/">
+<meta property="og:url" content="https://www.utcpike.com/">
 <meta property="og:title" content="Pi Kappa Alpha | Delta Epsilon Chapter at UTC">
 <meta property="og:description" content="2025 Fraternity of the Year. Find out what makes a PIKE and how to rush at UTC.">
-<meta property="og:image" content="https://utcpike.com/og.jpg">
+<meta property="og:image" content="https://www.utcpike.com/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/graduate@5/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow@5/400.css">
@@ -85,8 +85,13 @@ p{margin:0 0 1em;max-width:62ch}
 
 /* Hero */
 .hero{position:relative;overflow:hidden;padding:56px 0 64px;text-align:center}
-.hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 70% 55% at 50% 36%, rgba(40,84,138,.55), transparent 70%)}
-.hero-inner{position:relative}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 70% 55% at 50% 36%, rgba(40,84,138,.55), transparent 70%)}
+.hero-inner{position:relative;z-index:2}
+.hero-mosaic{position:absolute;inset:0;z-index:0;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;opacity:0;transition:opacity .8s ease}
+@media (min-width:860px){.hero-mosaic{grid-template-columns:repeat(4,1fr)}}
+.hero-mosaic img{width:100%;height:100%;object-fit:cover}
+.hero-mosaic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg, rgba(17,46,81,.72), rgba(17,46,81,.88) 65%, var(--navy))}
+.hero.has-photos .hero-mosaic{opacity:1}
 .patch-stage{perspective:900px;margin:0 auto;max-width:760px;touch-action:pan-y}
 .patch{transition:transform .18s ease-out;transform-style:preserve-3d;will-change:transform}
 .patch svg{width:100%;height:auto;display:block;overflow:visible}
@@ -167,16 +172,44 @@ p{margin:0 0 1em;max-width:62ch}
 .swipe-note{font-size:14px;color:var(--text-soft);margin:6px 0 0}
 @media (min-width:1000px){.swipe-note{display:none}}
 
-/* Instagram */
+/* Photos from Instagram */
+.photo{display:block;width:100%;border:0;padding:0;border-radius:12px;overflow:hidden;cursor:pointer;background:var(--navy-deep)}
+.photo img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+.photo:hover img{transform:scale(1.04)}
+.about-photos{display:none;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:8px;margin-top:28px;aspect-ratio:3/2}
+.about-photos.show{display:grid}
+.about-photos .photo:first-child{grid-row:span 2}
+.featured{display:grid;background:var(--navy-deep);border:1px solid rgba(201,162,74,.25);border-radius:18px;overflow:hidden}
+@media (min-width:860px){.featured{grid-template-columns:1.1fr 1fr;align-items:center}}
+.featured .photo{border-radius:0;aspect-ratio:1/1}
+.featured-body{padding:20px 22px 24px}
+@media (min-width:860px){.featured-body{padding:28px 36px}}
+.post-date{font-weight:600;font-size:14px;color:var(--old-gold);margin:0 0 8px}
+.featured-body .caption{color:var(--text);font-size:18px;white-space:pre-line;overflow-wrap:anywhere}
+.featured-body .caption.long{display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden}
+.strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:14px -20px 0;padding:0 20px 10px;scrollbar-width:thin;scrollbar-color:rgba(201,162,74,.5) transparent}
+.strip .photo{flex:0 0 40%;max-width:220px;aspect-ratio:1/1;scroll-snap-align:start}
+@media (min-width:860px){.strip{margin:14px 0 0;padding:0 0 10px}.strip .photo{flex-basis:18%}}
+.new-empty{display:grid;justify-items:center;gap:12px;text-align:center;padding:36px 20px;border:2px dashed rgba(201,162,74,.4);border-radius:18px}
+.new-empty b{font-family:var(--letters);font-weight:900;font-size:44px;color:var(--garnet);-webkit-text-stroke:1.5px var(--old-gold);letter-spacing:3px}
+.new-empty p{margin:0;color:var(--text-soft)}
+.trio-photos{display:none;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:36px}
+.trio-photos.show{display:grid}
+@media (min-width:860px){.trio-photos{grid-template-columns:repeat(4,1fr)}}
+.trio-photos .photo{aspect-ratio:1/1}
+
+/* Exec board */
+.exec-grid{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media (min-width:860px){.exec-grid{grid-template-columns:repeat(4,1fr)}}
+.exec-grid li{border:2px dashed rgba(201,162,74,.45);border-radius:14px;padding:16px}
+.exec-pos{display:block;font-weight:600;font-size:14px;line-height:1.3;color:var(--old-gold);margin-bottom:6px}
+.exec-name{display:block;font-family:var(--display);font-size:clamp(18px,4.6vw,22px);line-height:1.15;color:var(--white)}
+.exec-note{font-size:15px;color:var(--text-soft);margin:18px 0 0}
+.exec-note a{color:var(--text)}
+
+/* Section header with a button */
 .ig-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px;margin-bottom:24px}
 .ig-head p{margin:0;color:var(--text-soft)}
-.ig-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
-@media (min-width:860px){.ig-grid{gap:10px}}
-.ig-tile{position:relative;aspect-ratio:1/1;overflow:hidden;border:0;padding:0;cursor:pointer;background:var(--navy-deep);display:block;text-decoration:none}
-.ig-tile img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
-.ig-tile:hover img{transform:scale(1.05)}
-.ig-empty{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;background:repeating-linear-gradient(45deg, rgba(255,255,255,.03) 0 2px, transparent 2px 9px), var(--navy-deep);color:var(--text-soft);font-size:13px;font-weight:600;text-align:center;padding:8px}
-.ig-empty b{font-family:var(--letters);font-weight:900;font-size:clamp(22px,6vw,40px);color:rgba(122,30,51,.9);-webkit-text-stroke:1.5px rgba(201,162,74,.6);letter-spacing:2px}
 
 /* Rush on white */
 .paper{background:var(--white);color:var(--ink)}
@@ -205,11 +238,13 @@ p{margin:0 0 1em;max-width:62ch}
 .faq-a > div{overflow:hidden}
 .faq-a p{font-size:17px;margin:0 0 20px}
 .faq-q[aria-expanded="true"] + .faq-a{grid-template-rows:1fr}
-.rush-cta{position:relative;margin-top:56px;padding:34px 28px;border-radius:18px;background:var(--garnet);display:grid;gap:18px}
+.rush-cta{position:relative;margin-top:56px;padding:34px 24px;border-radius:18px;background:var(--garnet);display:grid;gap:18px}
 .rush-cta::before{content:"";position:absolute;inset:8px;border:2px dashed rgba(201,162,74,.7);border-radius:12px;pointer-events:none}
 .rush-cta h3{color:var(--white);font-size:clamp(26px,6vw,36px)}
 .paper .rush-cta p{color:var(--old-gold-pale);margin:0;font-size:19px}
-.rush-cta .actions{display:flex;flex-wrap:wrap;gap:12px;position:relative}
+.rush-cta .actions{display:grid;gap:12px;position:relative}
+@media (min-width:900px){.rush-cta .actions{justify-items:start}}
+.rush-cta .actions .btn{padding:8px 18px;border-radius:16px}
 .rush-cta .btn-line{color:var(--old-gold-pale);border-color:rgba(234,219,176,.6)}
 .chairs{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:14px;position:relative}
 .chairs li{display:grid;gap:2px;font-weight:600;font-size:18px;color:var(--white)}
@@ -224,17 +259,10 @@ p{margin:0 0 1em;max-width:62ch}
 .two-col p{margin:0}
 
 /* Footer */
-.footer{padding:40px 0 120px;border-top:var(--seam);font-size:16px;color:var(--text-soft);background:var(--navy-deep)}
+.footer{padding:40px 0 48px;border-top:var(--seam);font-size:16px;color:var(--text-soft);background:var(--navy-deep)}
 .footer-grid{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 32px}
 .footer p{margin:0}
 .footer a{color:var(--text)}
-@media (min-width:821px){.footer{padding-bottom:40px}}
-
-/* Sticky rush button on phones */
-.dock{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;transform:translateY(140%);transition:transform .3s ease}
-.dock.show{transform:none}
-.dock .btn{width:100%;box-shadow:0 10px 30px rgba(5,14,26,.5)}
-@media (min-width:821px){.dock{display:none}}
 
 /* Post viewer */
 .viewer{border:0;padding:0;background:transparent;max-width:min(92vw,560px);width:100%}
@@ -266,9 +294,9 @@ p{margin:0 0 1em;max-width:62ch}
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">Menu</button>
     <ul class="nav-links" id="navLinks">
       <li><a href="#about">About</a></li>
+      <li><a href="#new">What's new</a></li>
       <li><a href="#awards">Awards</a></li>
-      <li><a href="#story">Our story</a></li>
-      <li><a href="#life">Life at PIKE</a></li>
+      <li><a href="#exec">Exec board</a></li>
       <li><a href="#rush">Rush</a></li>
     </ul>
   </div>
@@ -276,6 +304,7 @@ p{margin:0 0 1em;max-width:62ch}
 
 <main id="top">
   <section class="hero knit">
+    <div class="hero-mosaic" id="heroMosaic" aria-hidden="true"></div>
     <div class="wrap hero-inner">
       <h1 class="sr-only">Pi Kappa Alpha, Delta Epsilon Chapter</h1>
       <div class="patch-stage" id="patchStage">
@@ -299,9 +328,9 @@ p{margin:0 0 1em;max-width:62ch}
       </div>
       <p class="chapter">Delta Epsilon Chapter</p>
       <p class="school">Courage to be more. Pi Kappa Alpha at the University of Tennessee at Chattanooga since 1947.</p>
-      <div class="hero-ctas" id="heroCtas">
-        <a class="btn btn-gold dm-chair" href="https://ig.me/m/brooksgudger">DM one of our recruitment chairmen</a>
-        <a class="btn btn-line" href="#about">See what we're about</a>
+      <div class="hero-ctas">
+        <a class="btn btn-gold" href="#about">See what we're about</a>
+        <a class="btn btn-line" href="#new">What's new</a>
       </div>
       <p class="tilt-hint">Drag the letters</p>
     </div>
@@ -313,6 +342,22 @@ p{margin:0 0 1em;max-width:62ch}
       <div>
         <p>The Delta Epsilon Chapter of Pi Kappa Alpha is defined by results, not claims. We're the largest chapter at UTC and one of its most established fraternities, built on strong alumni traditions and decades of campus leadership.</p>
         <p>If you want brothers who push you in the classroom, show up for you on the field and stay your friends long after graduation, you're in the right place.</p>
+        <div class="about-photos" id="aboutPhotos"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section knit seam" id="new">
+    <div class="wrap">
+      <div class="ig-head">
+        <div>
+          <h2>What's new</h2>
+          <p>Straight from @utcpike. When we post, it shows up here.</p>
+        </div>
+        <a class="btn btn-line" href="https://www.instagram.com/utcpike" target="_blank" rel="noopener">Follow @utcpike</a>
+      </div>
+      <div id="newFeed">
+        <div class="new-empty"><b>ΠΚΑ</b><p>See our latest posts on Instagram.</p><a class="btn btn-gold" href="https://www.instagram.com/utcpike" target="_blank" rel="noopener">Open @utcpike</a></div>
       </div>
     </div>
   </section>
@@ -356,26 +401,26 @@ p{margin:0 0 1em;max-width:62ch}
       <h2>What makes a PIKE</h2>
       <p class="lede">We live by four pillars: scholars, leaders, athletes and gentlemen.</p>
       <ul class="tabs" role="tablist" aria-label="What makes a PIKE">
-        <li role="presentation"><button class="tab" role="tab" id="t-scholar" aria-controls="p-scholar" aria-selected="true">Scholar</button></li>
-        <li role="presentation"><button class="tab" role="tab" id="t-leader" aria-controls="p-leader" aria-selected="false" tabindex="-1">Leader</button></li>
-        <li role="presentation"><button class="tab" role="tab" id="t-athlete" aria-controls="p-athlete" aria-selected="false" tabindex="-1">Athlete</button></li>
-        <li role="presentation"><button class="tab" role="tab" id="t-gentleman" aria-controls="p-gentleman" aria-selected="false" tabindex="-1">Gentleman</button></li>
+        <li role="presentation"><button class="tab" role="tab" id="t-scholar" aria-controls="p-scholar" aria-selected="true">Scholars</button></li>
+        <li role="presentation"><button class="tab" role="tab" id="t-leader" aria-controls="p-leader" aria-selected="false" tabindex="-1">Leaders</button></li>
+        <li role="presentation"><button class="tab" role="tab" id="t-athlete" aria-controls="p-athlete" aria-selected="false" tabindex="-1">Athletes</button></li>
+        <li role="presentation"><button class="tab" role="tab" id="t-gentleman" aria-controls="p-gentleman" aria-selected="false" tabindex="-1">Gentlemen</button></li>
       </ul>
       <div class="panel-wrap" id="panelWrap">
         <div class="panel active" role="tabpanel" id="p-scholar" aria-labelledby="t-scholar">
-          <p class="panel-word">Scholar</p>
+          <p class="panel-word">Scholars</p>
           <p>PIKE holds the top academic ranking among UTC fraternities, with the only chapter GPA above 3.0. Our brothers are regulars on the President's and Dean's Lists.</p>
         </div>
         <div class="panel" role="tabpanel" id="p-leader" aria-labelledby="t-leader" hidden>
-          <p class="panel-word">Leader</p>
+          <p class="panel-word">Leaders</p>
           <p>Brothers hold leadership positions in more than 15 campus organizations.</p>
         </div>
         <div class="panel" role="tabpanel" id="p-athlete" aria-labelledby="t-athlete" hidden>
-          <p class="panel-word">Athlete</p>
+          <p class="panel-word">Athletes</p>
           <p>We're consistent intramural champions. This year PIKE won two thirds of the fraternity intramural championships at UTC.</p>
         </div>
         <div class="panel" role="tabpanel" id="p-gentleman" aria-labelledby="t-gentleman" hidden>
-          <p class="panel-word">Gentleman</p>
+          <p class="panel-word">Gentlemen</p>
           <p>We pride ourselves on strong relationships with the women on our campus, and we host frequent gatherings with our sorority next-door neighbors.</p>
         </div>
         <div class="swipe-dots" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span></div>
@@ -400,6 +445,7 @@ p{margin:0 0 1em;max-width:62ch}
           <p>Through our relationships with the sororities and the rest of Greek life, we host safe, fun events for our brothers.</p>
         </div>
       </div>
+      <div class="trio-photos" id="trioPhotos"></div>
     </div>
   </section>
 
@@ -417,16 +463,15 @@ p{margin:0 0 1em;max-width:62ch}
     </div>
   </section>
 
-  <section class="section knit seam" id="life">
+  <section class="section knit seam" id="exec">
     <div class="wrap">
-      <div class="ig-head">
-        <div>
-          <h2>Life at PIKE</h2>
-          <p>Our latest posts from @utcpike. This updates every time we post.</p>
-        </div>
-        <a class="btn btn-line" href="https://www.instagram.com/utcpike" target="_blank" rel="noopener">Follow @utcpike</a>
-      </div>
-      <div class="ig-grid" id="igGrid" aria-live="polite"></div>
+      <h2>Exec board</h2>
+      <ul class="exec-grid" id="execGrid">
+        <li><span class="exec-pos">President</span><span class="exec-name">Max Kidd</span></li>
+        <li><span class="exec-pos">Recruitment Chairman</span><span class="exec-name">Brooks Gudger</span></li>
+        <li><span class="exec-pos">Recruitment Chairman</span><span class="exec-name">Jackson Bourdon</span></li>
+      </ul>
+      <p class="exec-note" id="execNote">This updates on its own when we announce new officers on @utcpike.</p>
     </div>
   </section>
 
@@ -438,8 +483,7 @@ p{margin:0 0 1em;max-width:62ch}
           <ol class="steps">
             <li>
               <h3>Follow us and DM a recruitment chairman</h3>
-              <p>Follow @utcpike, then send one of our recruitment chairmen a DM. He'll get back to you with what's coming up.</p>
-              <a class="btn btn-garnet dm-chair" href="https://ig.me/m/brooksgudger">DM a recruitment chairman</a>
+              <p>Follow <a href="https://www.instagram.com/utcpike" target="_blank" rel="noopener">@utcpike</a>, then DM one of our recruitment chairmen with the button below. He'll get back to you with what's coming up.</p>
             </li>
             <li>
               <h3>Come meet the guys</h3>
@@ -476,22 +520,22 @@ p{margin:0 0 1em;max-width:62ch}
             </div>
             <div class="faq-item">
               <button class="faq-q" aria-expanded="false">I'm a parent. Who can I talk to?<span class="sign" aria-hidden="true"></span></button>
-              <div class="faq-a"><div><p>Call or text our recruitment chairmen, Brooks Gudger at <a href="tel:+14236374102">(423) 637-4102</a> or Jackson Bourdon at <a href="tel:+16156031188">(615) 603-1188</a>. You can also email <a href="mailto:recruitmentchairdeltaepsilon@gmail.com">recruitmentchairdeltaepsilon@gmail.com</a> or visit our <a href="https://deltaepsilon.pikes.org" target="_blank" rel="noopener">official chapter page</a>.</p></div></div>
+              <div class="faq-a"><div><p id="parentAnswer">Call or text our recruitment chairmen, Brooks Gudger at <a href="tel:+14236374102">(423) 637-4102</a> or Jackson Bourdon at <a href="tel:+16156031188">(615) 603-1188</a>. You can also email <a href="mailto:recruitmentchairdeltaepsilon@gmail.com">recruitmentchairdeltaepsilon@gmail.com</a> or visit our <a href="https://deltaepsilon.pikes.org" target="_blank" rel="noopener">official chapter page</a>.</p></div></div>
             </div>
           </div>
         </div>
       </div>
       <div class="rush-cta">
         <div>
-          <h3>Courage to be more</h3>
-          <p>Talk to our recruitment chairmen. Call, text or DM and one of them will get back to you.</p>
-          <ul class="chairs">
+          <h3>Interested in rushing?</h3>
+          <p>DM one of our recruitment chairmen. He'll tell you what's coming up and get you connected with the guys.</p>
+          <ul class="chairs" id="chairsList">
             <li><span class="chair-name">Brooks Gudger</span><span class="chair-links"><a href="https://ig.me/m/brooksgudger">@brooksgudger</a><a href="tel:+14236374102">(423) 637-4102</a></span></li>
             <li><span class="chair-name">Jackson Bourdon</span><span class="chair-links"><a href="https://ig.me/m/jacksonbourdon_7">@jacksonbourdon_7</a><a href="tel:+16156031188">(615) 603-1188</a></span></li>
           </ul>
         </div>
         <div class="actions">
-          <a class="btn btn-gold dm-chair" href="https://ig.me/m/brooksgudger">DM a recruitment chairman</a>
+          <a class="btn btn-gold dm-chair" href="https://ig.me/m/brooksgudger">DM one of our recruitment chairmen</a>
           <a class="btn btn-line" href="mailto:recruitmentchairdeltaepsilon@gmail.com">Email recruitment</a>
         </div>
       </div>
@@ -519,10 +563,6 @@ p{margin:0 0 1em;max-width:62ch}
   </div>
 </footer>
 
-<div class="dock" id="dock">
-  <a class="btn btn-gold dm-chair" href="https://ig.me/m/brooksgudger">DM one of our recruitment chairmen</a>
-</div>
-
 <dialog class="viewer" id="viewer" aria-label="Instagram post">
   <div class="viewer-card">
     <img id="viewerImg" alt="">
@@ -538,20 +578,14 @@ p{margin:0 0 1em;max-width:62ch}
 
 <script>
 // Settings the next webmaster may need to change
+// Officers and posts come from data/officers.json and data/posts.json, which a
+// GitHub Action refreshes from @utcpike every day. To fix a name by hand, edit
+// data/officers.json in GitHub.
 const CONFIG = {
-  instagram: "utcpike",
-  // The "DM one of our recruitment chairmen" buttons send each visitor to one of these, at random
-  recruitmentChairs: ["brooksgudger", "jacksonbourdon_7"],
-  // Paste the Behold JSON feed link here once the feed is set up
-  beholdFeedUrl: ""
+  instagram: "utcpike"
 };
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-/* Send rush DMs to a random recruitment chairman */
-const chairs = CONFIG.recruitmentChairs;
-const pickedChair = chairs[Math.floor(Math.random() * chairs.length)];
-document.querySelectorAll(".dm-chair").forEach(a => { a.href = `https://ig.me/m/${pickedChair}`; });
 
 /* Mobile menu */
 const menuBtn = document.getElementById("menuBtn");
@@ -624,65 +658,153 @@ document.querySelectorAll(".faq-q").forEach(q => {
   q.addEventListener("click", () => q.setAttribute("aria-expanded", q.getAttribute("aria-expanded") !== "true"));
 });
 
-/* Sticky rush button after the hero buttons scroll away */
-const dock = document.getElementById("dock");
-const heroCtas = document.getElementById("heroCtas");
-const rushCta = document.querySelector(".rush-cta");
-let heroGone = false, rushVisible = false;
-const updateDock = () => dock.classList.toggle("show", heroGone && !rushVisible);
-new IntersectionObserver(([e]) => { heroGone = !e.isIntersecting && e.boundingClientRect.top < 0; updateDock(); }).observe(heroCtas);
-new IntersectionObserver(([e]) => { rushVisible = e.isIntersecting; updateDock(); }).observe(rushCta);
-
-/* Instagram feed */
-const grid = document.getElementById("igGrid");
+/* Data from Instagram */
+const IG = `https://www.instagram.com/${CONFIG.instagram}`;
 const viewer = document.getElementById("viewer");
-const profileUrl = `https://www.instagram.com/${CONFIG.instagram}`;
-function showEmpty() {
-  grid.innerHTML = "";
-  for (let i = 0; i < 6; i++) {
-    const a = document.createElement("a");
-    a.className = "ig-tile ig-empty";
-    a.href = profileUrl; a.target = "_blank"; a.rel = "noopener";
-    a.innerHTML = `<b>ΠΚΑ</b><span>See our posts on Instagram</span>`;
-    a.setAttribute("aria-label", "See our posts on Instagram");
-    grid.appendChild(a);
-  }
-}
+const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+const link = (href, text, blank) => { const a = el("a", null, text); a.href = href; if (blank) { a.target = "_blank"; a.rel = "noopener"; } return a; };
+const fmtDate = ts => { const d = new Date(ts); return isNaN(d) ? "" : d.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }); };
+const telHref = p => { const d = String(p).replace(/\D/g, ""); return d.length === 10 ? `tel:+1${d}` : `tel:+${d}`; };
+
 function openPost(post) {
-  const img = post.sizes?.large?.mediaUrl || post.sizes?.full?.mediaUrl || post.mediaUrl || post.thumbnailUrl;
   const vImg = document.getElementById("viewerImg");
-  vImg.src = img;
-  vImg.alt = post.altText || "Instagram post from @" + CONFIG.instagram;
-  document.getElementById("viewerCaption").textContent = post.prunedCaption || post.caption || "";
-  document.getElementById("viewerLink").href = post.permalink || profileUrl;
+  vImg.src = post.image;
+  vImg.alt = "Post from @" + CONFIG.instagram;
+  document.getElementById("viewerCaption").textContent = post.caption || "";
+  document.getElementById("viewerLink").href = post.permalink || IG;
   viewer.showModal();
 }
 document.getElementById("viewerClose").addEventListener("click", () => viewer.close());
 viewer.addEventListener("click", e => { if (e.target === viewer) viewer.close(); });
-async function loadFeed() {
-  if (!CONFIG.beholdFeedUrl) { showEmpty(); return; }
-  try {
-    const res = await fetch(CONFIG.beholdFeedUrl);
-    const data = await res.json();
-    const posts = (Array.isArray(data) ? data : (data.posts || [])).slice(0, 6);
-    if (!posts.length) throw new Error("No posts");
-    grid.innerHTML = "";
-    posts.forEach(post => {
-      const thumb = post.sizes?.medium?.mediaUrl || post.thumbnailUrl || post.mediaUrl;
-      const b = document.createElement("button");
-      b.className = "ig-tile";
-      b.setAttribute("aria-label", "Open Instagram post");
-      const im = document.createElement("img");
-      im.src = thumb; im.alt = post.altText || ""; im.loading = "lazy";
-      b.appendChild(im);
-      b.addEventListener("click", () => openPost(post));
-      grid.appendChild(b);
-    });
-  } catch (err) {
-    showEmpty();
+
+function photoButton(post) {
+  const b = el("button", "photo");
+  b.type = "button";
+  b.setAttribute("aria-label", "Open this post from @" + CONFIG.instagram);
+  const im = el("img");
+  im.src = post.image; im.alt = ""; im.loading = "lazy";
+  b.appendChild(im);
+  b.addEventListener("click", () => openPost(post));
+  return b;
+}
+
+function renderPhotos(posts) {
+  const pics = posts.filter(p => p && p.image);
+  if (!pics.length) return;
+
+  const mosaic = document.getElementById("heroMosaic");
+  pics.slice(0, 8).forEach(p => { const im = el("img"); im.src = p.image; im.alt = ""; mosaic.appendChild(im); });
+  document.querySelector(".hero").classList.add("has-photos");
+
+  if (pics.length >= 3) {
+    const about = document.getElementById("aboutPhotos");
+    pics.slice(0, 3).forEach(p => about.appendChild(photoButton(p)));
+    about.classList.add("show");
+  }
+
+  const feed = document.getElementById("newFeed");
+  feed.innerHTML = "";
+  const top = pics[0];
+  const card = el("article", "featured");
+  card.appendChild(photoButton(top));
+  const body = el("div", "featured-body");
+  if (top.timestamp) body.appendChild(el("p", "post-date", fmtDate(top.timestamp)));
+  const cap = el("p", "caption" + ((top.caption || "").length > 320 ? " long" : ""), top.caption || "");
+  body.appendChild(cap);
+  const open = link(top.permalink || IG, "See it on Instagram", true);
+  open.className = "btn btn-line";
+  body.appendChild(open);
+  card.appendChild(body);
+  feed.appendChild(card);
+  if (pics.length > 1) {
+    const strip = el("div", "strip");
+    pics.slice(1, 13).forEach(p => strip.appendChild(photoButton(p)));
+    feed.appendChild(strip);
+  }
+
+  const rest = pics.length >= 7 ? pics.slice(3, 7) : (pics.length >= 4 ? pics.slice(-4) : []);
+  if (rest.length) {
+    const trio = document.getElementById("trioPhotos");
+    rest.forEach(p => trio.appendChild(photoButton(p)));
+    trio.classList.add("show");
   }
 }
-loadFeed();
+
+function applyOfficers(data) {
+  const list = (data && Array.isArray(data.officers)) ? data.officers.filter(o => o.name && o.position) : [];
+  if (!list.length) return;
+
+  const grid = document.getElementById("execGrid");
+  grid.innerHTML = "";
+  list.forEach(o => {
+    const li = el("li");
+    li.appendChild(el("span", "exec-pos", o.position));
+    li.appendChild(el("span", "exec-name", o.name));
+    grid.appendChild(li);
+  });
+  if (data.source) {
+    const note = document.getElementById("execNote");
+    note.textContent = "From our latest officer announcement on ";
+    note.appendChild(link(data.source, "@" + CONFIG.instagram, true));
+    note.append(".");
+  }
+
+  const chairs = list.filter(o => /recruit|rush/i.test(o.position));
+  if (!chairs.length) return;
+
+  const ul = document.getElementById("chairsList");
+  ul.innerHTML = "";
+  chairs.forEach(c => {
+    const li = el("li");
+    li.appendChild(el("span", "chair-name", c.name));
+    const links = el("span", "chair-links");
+    if (c.instagram) links.appendChild(link(`https://ig.me/m/${c.instagram}`, "@" + c.instagram));
+    if (c.phone) links.appendChild(link(telHref(c.phone), c.phone));
+    if (links.childNodes.length) li.appendChild(links);
+    ul.appendChild(li);
+  });
+
+  const handles = chairs.map(c => c.instagram).filter(Boolean);
+  const pick = handles.length ? handles[Math.floor(Math.random() * handles.length)] : CONFIG.instagram;
+  document.querySelectorAll(".dm-chair").forEach(a => { a.href = `https://ig.me/m/${pick}`; });
+
+  const parent = document.getElementById("parentAnswer");
+  const withPhone = chairs.filter(c => c.phone);
+  parent.textContent = "";
+  if (withPhone.length) {
+    parent.append("Call or text our recruitment chairmen, ");
+    withPhone.forEach((c, i) => {
+      if (i) parent.append(i === withPhone.length - 1 ? " or " : ", ");
+      parent.append(`${c.name} at `);
+      parent.appendChild(link(telHref(c.phone), c.phone));
+    });
+    parent.append(". You can also email ");
+  } else {
+    parent.append(`Reach out to our recruitment chairmen, ${chairs.map(c => c.name).join(" and ")}, or email `);
+  }
+  parent.appendChild(link("mailto:recruitmentchairdeltaepsilon@gmail.com", "recruitmentchairdeltaepsilon@gmail.com"));
+  parent.append(" or visit our ");
+  parent.appendChild(link("https://deltaepsilon.pikes.org", "official chapter page", true));
+  parent.append(".");
+}
+
+async function getJSON(url) {
+  try {
+    const res = await fetch(url, { cache: "no-cache" });
+    return res.ok ? await res.json() : null;
+  } catch (err) {
+    return null;
+  }
+}
+
+/* Until the live data loads, send DMs to one of the current chairmen */
+const fallbackHandles = ["brooksgudger", "jacksonbourdon_7"];
+document.querySelectorAll(".dm-chair").forEach(a => { a.href = `https://ig.me/m/${fallbackHandles[Math.floor(Math.random() * fallbackHandles.length)]}`; });
+
+Promise.all([getJSON("data/posts.json"), getJSON("data/officers.json")]).then(([posts, officers]) => {
+  renderPhotos(Array.isArray(posts) ? posts : []);
+  if (officers) applyOfficers(officers);
+});
 </script>
 </body>
 </html>
