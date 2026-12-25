@@ -1,0 +1,52 @@
+name: Update from Instagram
+
+# Checks @utcpike twice a day, saves new posts and photos for the site, and
+# reads officer announcements with AI. You can also run it any time from the
+# Actions tab: Update from Instagram > Run workflow.
+on:
+  schedule:
+    - cron: "17 13,23 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: instagram-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pull new posts and read officer announcements
+        env:
+          BEHOLD_FEED_URL: ${{ vars.BEHOLD_FEED_URL }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: node scripts/update-from-instagram.mjs
+
+      - name: Save changes
+        id: save
+        run: |
+          git config user.name "utcpike-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Keep GitHub from pausing this schedule during quiet stretches
+          last=$(git log -1 --format=%ct)
+          if [ $(( $(date +%s) - last )) -gt 1728000 ]; then date -u +%FT%TZ > data/heartbeat.txt; fi
+          git add -A
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git commit -m "Update from Instagram"
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Rebuild the site
+        if: steps.save.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
