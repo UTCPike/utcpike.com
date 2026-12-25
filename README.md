@@ -10,6 +10,7 @@ The website for Pi Kappa Alpha, Delta Epsilon Chapter at UTC.
   - New posts and photos go into **What's new** and the photos around the site (saved in `media/` and `data/posts.json`).
   - When a post announces new officers, Google's Gemini AI reads the graphic and caption and updates the **Exec board**, the **recruitment chairmen** and the **DM buttons** (saved in `data/officers.json`).
 - You don't need to touch the website when the chapter posts.
+- The logo is `logo.svg`. The browser tab icon, phone home-screen icon and link preview picture are made from it automatically (Actions tab, "Make icons from the logo").
 
 ## Accounts it uses
 
