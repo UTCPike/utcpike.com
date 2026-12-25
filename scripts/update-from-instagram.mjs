@@ -7,6 +7,10 @@
 //   GEMINI_API_KEY   repository secret    (free key from aistudio.google.com)
 // Without the Gemini key it still saves posts and reads simple caption lines
 // like "Recruitment Chairs: Brooks Gudger, Jackson Bourdon".
+//
+// Test the AI without changing anything: Actions > Update from Instagram > Run workflow,
+// check "Test the AI", and read the RESULT line in the log. It reads the sample graphic
+// drawn by _tests/make-sample.py (a made-up 2027-2028 board).
 
 import fs from "node:fs/promises";
 import path from "node:path";
@@ -16,8 +20,12 @@ const GEMINI_KEY = (process.env.GEMINI_API_KEY || "").trim();
 const MODELS = (process.env.GEMINI_MODEL || "gemini-flash-latest,gemini-3.7-flash,gemini-3.5-flash")
   .split(",").map(s => s.trim()).filter(Boolean);
 
+const TEST_AI = /^(1|true|yes)$/i.test((process.env.TEST_AI || "").trim());
+
 const MAX_POSTS = 60;          // how many posts the site keeps
 const MIN_CONFIDENCE = 0.75;   // how sure the AI must be before names change
+const MAX_AI_TRIES = 3;        // runs to keep retrying a post when the AI is busy
+const MAX_SLIDES = 20;         // carousel slides the AI looks at
 const DATA = "data";
 const MEDIA = "media";
 
@@ -25,6 +33,8 @@ const POSTS_FILE = path.join(DATA, "posts.json");
 const OFFICERS_FILE = path.join(DATA, "officers.json");
 const CHECKED_FILE = path.join(DATA, "checked.json");
 const LOG_FILE = path.join(DATA, "ai-log.json");
+const RETRY_FILE = path.join(DATA, "ai-retries.json");
+const SAMPLE_FILE = path.join("_tests", "sample-board.png");
 
 async function readJSON(file, fallback) {
   try { return JSON.parse(await fs.readFile(file, "utf8")); } catch { return fallback; }
@@ -38,11 +48,18 @@ function bestImageUrl(post) {
   const s = post.sizes || {};
   return s.medium?.mediaUrl || s.large?.mediaUrl || s.small?.mediaUrl || post.thumbnailUrl || post.mediaUrl || "";
 }
+// Every slide of a carousel (up to MAX_SLIDES). Big carousels use the medium size so
+// the request stays small; videos use their cover picture.
 function aiImageUrls(post) {
-  const pick = p => p.sizes?.large?.mediaUrl || p.sizes?.medium?.mediaUrl || p.mediaUrl || p.thumbnailUrl || "";
-  const kids = Array.isArray(post.children) ? post.children : [];
-  const urls = kids.length ? kids.map(pick) : [pick(post)];
-  return urls.filter(Boolean).slice(0, 6);
+  const kids = Array.isArray(post.children) && post.children.length ? post.children : [post];
+  const many = kids.length > 4;
+  const pick = p => {
+    const s = p.sizes || {};
+    const url = (many ? s.medium?.mediaUrl : s.large?.mediaUrl) || s.large?.mediaUrl || s.medium?.mediaUrl || s.small?.mediaUrl
+      || (p.mediaType === "VIDEO" ? p.thumbnailUrl : p.mediaUrl || p.thumbnailUrl) || "";
+    return /\.(mp4|mov|m4v)(\?|$)/i.test(url) ? (p.thumbnailUrl || "") : url;
+  };
+  return kids.map(pick).filter(Boolean).slice(0, MAX_SLIDES);
 }
 function extFromUrl(url) {
   const m = url.split("?")[0].match(/\.(webp|jpe?g|png|gif|heic)$/i);
@@ -104,10 +121,10 @@ Return only JSON in this exact shape:
 
 Use empty strings for anything unknown. Never guess a name that is not visible. If the post is not an officer announcement, return {"is_officer_announcement": false, "scope": "partial", "term": "", "confidence": 1, "officers": []}.`;
 
-async function askGemini(post) {
+async function askGemini(post, preloaded) {
   if (!GEMINI_KEY) return null;
-  const images = [];
-  for (const url of aiImageUrls(post)) {
+  const images = preloaded ? [...preloaded] : [];
+  if (!preloaded) for (const url of aiImageUrls(post)) {
     try {
       const buf = await download(url);
       images.push({ inline_data: { mime_type: mimeFromExt(extFromUrl(url)), data: buf.toString("base64") } });
@@ -122,20 +139,41 @@ async function askGemini(post) {
     ] }],
     generationConfig: { temperature: 0, responseMimeType: "application/json" }
   };
+  console.log(`  asking the AI (${images.length} image${images.length === 1 ? "" : "s"})`);
   for (const model of MODELS) {
     for (let attempt = 0; attempt < 2; attempt++) {
-      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
-        method: "POST",
-        headers: { "content-type": "application/json", "x-goog-api-key": GEMINI_KEY },
-        body: JSON.stringify(body)
-      });
-      if (res.status === 429 || res.status >= 500) { await sleep(20000); continue; }
-      if (res.status === 404 || res.status === 400) { console.log(`  model ${model} not available (${res.status}), trying the next one`); break; }
+      const started = Date.now();
+      let res;
+      try {
+        res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+          method: "POST",
+          headers: { "content-type": "application/json", "x-goog-api-key": GEMINI_KEY },
+          body: JSON.stringify(body),
+          signal: AbortSignal.timeout(150000)
+        });
+      } catch (e) {
+        console.log(`  ${model}: no answer (${e.name === "TimeoutError" ? "took over 150s" : e.message})`);
+        continue;
+      }
+      const secs = Math.round((Date.now() - started) / 1000);
+      if (res.status === 429 || res.status >= 500) {
+        const why = (await res.text()).replace(/\s+/g, " ");
+        if (/per ?day|daily/i.test(why)) { console.log(`  ${model}: daily limit reached, trying the next model`); break; }
+        console.log(`  ${model}: busy (${res.status}) after ${secs}s, waiting 20s`);
+        await sleep(20000);
+        continue;
+      }
+      if (res.status === 404 || res.status === 400) {
+        console.log(`  ${model}: not usable (${res.status}): ${(await res.text()).replace(/\s+/g, " ").slice(0, 160)}`);
+        break;
+      }
       if (!res.ok) throw new Error(`Gemini error ${res.status}: ${(await res.text()).slice(0, 300)}`);
       const json = await res.json();
       const text = json.candidates?.[0]?.content?.parts?.map(p => p.text || "").join("") || "";
       try {
-        return { model, ...JSON.parse(text.replace(/^```(?:json)?|```$/g, "").trim()) };
+        const answer = JSON.parse(text.replace(/^```(?:json)?|```$/g, "").trim());
+        console.log(`  read by ${model} in ${secs}s`);
+        return { model, ...answer };
       } catch {
         console.log("  the AI did not return clean JSON:", text.slice(0, 200));
         return null;
@@ -222,6 +260,7 @@ async function main() {
   const officers = await readJSON(OFFICERS_FILE, { officers: [] });
   const checked = new Set(await readJSON(CHECKED_FILE, []));
   const log = await readJSON(LOG_FILE, []);
+  const retries = await readJSON(RETRY_FILE, {});
   const known = new Map(posts.map(p => [p.id, p]));
 
   // Oldest first, so the newest announcement is applied last and wins
@@ -252,10 +291,22 @@ async function main() {
     }
 
     if (checked.has(post.id)) continue;
-    checked.add(post.id);
 
+    console.log(`Checking ${post.permalink || post.id} for officers.`);
     let result = null;
     try { result = await askGemini(post); } catch (e) { console.log("  AI check failed:", e.message); }
+
+    // If the AI was busy or down, leave the post for the next run instead of skipping it for good
+    if (!result && GEMINI_KEY) {
+      retries[post.id] = (retries[post.id] || 0) + 1;
+      if (retries[post.id] < MAX_AI_TRIES) {
+        console.log(`  the AI couldn't read it this time (try ${retries[post.id]} of ${MAX_AI_TRIES}), so it will try again next run.`);
+        continue;
+      }
+      console.log(`  the AI couldn't read it after ${MAX_AI_TRIES} runs, so only the caption is checked.`);
+    }
+    delete retries[post.id];
+    checked.add(post.id);
 
     let found = [];
     let scope = "partial";
@@ -308,8 +359,46 @@ async function main() {
   await writeJSON(POSTS_FILE, final);
   await writeJSON(CHECKED_FILE, [...checked].slice(-500));
   await writeJSON(LOG_FILE, log.slice(0, 60));
+  for (const id of Object.keys(retries)) if (!liveIds.has(id)) delete retries[id];
+  if (Object.keys(retries).length) await writeJSON(RETRY_FILE, retries);
+  else await fs.rm(RETRY_FILE, { force: true });
   if (officersChanged) await writeJSON(OFFICERS_FILE, officers);
   console.log(`Done. ${final.length} posts on the site.${officersChanged ? " Officers updated." : ""}`);
 }
 
-main().catch(err => { console.error(err.message); process.exit(1); });
+// ---------- Test ----------
+
+const SAMPLE_BOARD = ["Owen Whitaker", "Caleb Morrison", "Drew Callahan", "Ethan Pruitt", "Grant Holloway", "Mason Reid",
+  "Tyler Vance", "Wyatt Harrington", "Cole Bennett", "Jake Sullivan", "Ryan Mercer", "Noah Pickett", "Sam Whitfield", "Hunter Lowe"];
+
+async function testAI() {
+  console.log("TEST: reading a sample graphic of a made-up 2027-2028 exec board. It has no caption, so every name has to come from the image. Nothing on the site changes.");
+  if (!GEMINI_KEY) { console.log("RESULT: FAIL. The GEMINI_API_KEY secret is missing."); process.exitCode = 1; return; }
+  const data = (await fs.readFile(SAMPLE_FILE)).toString("base64");
+  const result = await askGemini({ caption: "", mentions: [] }, [{ inline_data: { mime_type: "image/png", data } }]);
+  if (!result) { console.log("RESULT: FAIL. The AI didn't answer. Check the GEMINI_API_KEY secret, or try again in a few minutes."); process.exitCode = 1; return; }
+
+  const found = validOfficers(result.officers);
+  const scope = result.scope === "full_board" ? "full_board" : "partial";
+  const current = await readJSON(OFFICERS_FILE, { officers: [] });
+  console.log(`Officer announcement: ${result.is_officer_announcement ? "yes" : "no"} (confidence ${result.confidence})`);
+  console.log(`Whole board: ${scope === "full_board" ? "yes" : "no"}`);
+  console.log(`Year on the graphic: ${result.term || "none"}, so the site would say "${termFor(result.term, new Date().toISOString())}"`);
+  console.log(`Officers read (${found.length}):`);
+  for (const o of found) console.log(`  ${o.position}: ${o.name}`);
+  console.log(isNewBoard(current, found, scope)
+    ? "If this were real: new board, so the site would show these names (no photos) until new headshots are uploaded."
+    : "If this were real: the current board would be updated.");
+
+  const got = new Set(found.map(o => o.name.toLowerCase()));
+  const missing = SAMPLE_BOARD.filter(n => !got.has(n.toLowerCase()));
+  const problems = [];
+  if (!result.is_officer_announcement || Number(result.confidence) < MIN_CONFIDENCE) problems.push("it wasn't sure this was an officer announcement");
+  if (missing.length) problems.push(`it missed ${missing.join(", ")}`);
+  if (scope !== "full_board") problems.push("it didn't see it as the whole board");
+  if (termFor(result.term, "2026-07-01") !== "2027-2028") problems.push("it didn't read the year 2027-2028");
+  console.log(problems.length ? `RESULT: FAIL. ${problems.join("; ")}.` : `RESULT: PASS. ${result.model} read all 14 names, the positions and the year from the graphic.`);
+  if (problems.length) process.exitCode = 1;
+}
+
+(TEST_AI ? testAI() : main()).catch(err => { console.error(err.message); process.exit(1); });
