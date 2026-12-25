@@ -164,12 +164,21 @@ const rankOf = p => {
   return i < 0 ? RANK.length : i;
 };
 
-function mergeOfficers(current, found, scope) {
+// A full board where most of the names are new is the next year's board
+function isNewBoard(current, found, scope) {
+  if (scope !== "full_board") return false;
+  const names = new Set((current.officers || []).map(o => o.name.toLowerCase()));
+  const same = found.filter(o => names.has(o.name.toLowerCase())).length;
+  return same < Math.ceil(found.length * 0.75);
+}
+
+function mergeOfficers(current, found, scope, newBoard) {
   const prevByName = new Map((current.officers || []).map(o => [o.name.toLowerCase(), o]));
-  // Keep a person's handle or phone if they were already on the board and the post left it out
+  // Keep a person's handle or phone if they were already on the board and the post left it out.
+  // Keep their headshot too, except on a new board: then the site shows names until new photos are added.
   const fresh = found.map(o => {
     const prev = prevByName.get(o.name.toLowerCase());
-    return { ...o, instagram: o.instagram || prev?.instagram || "", phone: o.phone || prev?.phone || "" };
+    return { position: o.position, name: o.name, photo: newBoard ? "" : (prev?.photo || ""), instagram: o.instagram || prev?.instagram || "", phone: o.phone || prev?.phone || "" };
   });
   let officers;
   if (scope === "full_board") {
@@ -267,9 +276,17 @@ async function main() {
       result: found.length ? `Officer announcement read by ${how}: ${found.map(o => `${o.position}: ${o.name}`).join("; ")}` : (result ? `Not an officer announcement (confidence ${result.confidence ?? "?"})` : "No AI result and no officer lines in the caption")
     });
 
+    // Ignore announcements older than the board already on the site (someone may have set it by hand)
+    if (found.length && officers.updated && String(post.timestamp || "") < officers.updated) {
+      console.log(`Skipped officers in ${post.permalink}: posted before the board on the site (${officers.updated}).`);
+      log[0].result += " (older than the board on the site, so not applied)";
+      found = [];
+    }
+
     if (found.length) {
-      officers.officers = mergeOfficers(officers, found, scope);
-      if (scope === "full_board") officers.term = termFor(result?.term, post.timestamp);
+      const newBoard = isNewBoard(officers, found, scope);
+      officers.officers = mergeOfficers(officers, found, scope, newBoard);
+      if (newBoard) officers.term = termFor(result?.term, post.timestamp);
       officers.updated = (post.timestamp || new Date().toISOString()).slice(0, 10);
       officers.source = post.permalink || "";
       officersChanged = true;
