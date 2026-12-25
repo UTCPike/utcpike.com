@@ -2,11 +2,17 @@ name: Update from Instagram
 
 # Checks @utcpike twice a day, saves new posts and photos for the site, and
 # reads officer announcements with AI. You can also run it any time from the
-# Actions tab: Update from Instagram > Run workflow.
+# Actions tab: Update from Instagram > Run workflow. Check "Test the AI" to see
+# whether the AI reads a sample exec board graphic correctly (changes nothing).
 on:
   schedule:
     - cron: "17 13,23 * * *"
   workflow_dispatch:
+    inputs:
+      test_ai:
+        description: "Test the AI on a sample exec board graphic (changes nothing on the site)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -20,16 +26,24 @@ jobs:
   update:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
+
+      - name: Draw the sample graphic for the AI test
+        if: ${{ inputs.test_ai }}
+        run: |
+          python3 -m pip install --quiet --break-system-packages pillow
+          python3 _tests/make-sample.py
 
       - name: Pull new posts and read officer announcements
         env:
           BEHOLD_FEED_URL: ${{ vars.BEHOLD_FEED_URL }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TEST_AI: ${{ inputs.test_ai }}
         run: node scripts/update-from-instagram.mjs
 
       - name: Save changes
         id: save
+        if: ${{ !inputs.test_ai }}
         run: |
           git config user.name "utcpike-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
