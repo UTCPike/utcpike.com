@@ -1,0 +1,40 @@
+# Rebuilds the tab icon, home-screen icon and link preview whenever logo.svg changes.
+name: Make icons from the logo
+on:
+  push:
+    paths:
+      - "logo.svg"
+      - "scripts/make-icons.py"
+      - ".github/workflows/make-icons.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: make-icons
+  cancel-in-progress: false
+jobs:
+  icons:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow
+      - run: python scripts/make-icons.py
+      - name: Save the icons
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "utcpike-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Icons already up to date"
+          else
+            git commit -m "Make icons from the logo"
+            git pull --rebase
+            git push
+            gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
+          fi
