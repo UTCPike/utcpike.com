@@ -32,6 +32,10 @@ The year next to the exec board is `"term"` at the top of the same file.
 
 Anyone whose position includes "Recruitment" shows up in the rush box, and the DM buttons pick one of them at random. `data/ai-log.json` shows what the AI decided for each post.
 
+If Gemini is busy when a post comes in, the post waits and gets read on the next run (up to 3 tries).
+
+To check that the AI still reads graphics correctly: Actions tab > **Update from Instagram** > **Run workflow**, check **Test the AI**, and tap **Run workflow**. Open the run and look for the `RESULT:` line. It reads a sample graphic of a made-up 2027-2028 board (drawn by `_tests/make-sample.py`) and changes nothing on the site.
+
 ## Exec board photos
 
 When every officer has a headshot, the exec board is a swipeable row of photos. When a new board is announced on Instagram, the site goes back to a plain list of names until the new headshots are added.
