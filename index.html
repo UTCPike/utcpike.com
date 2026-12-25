@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pi Kappa Alpha | Delta Epsilon Chapter at UTC</title>
+<meta name="description" content="Pi Kappa Alpha, Delta Epsilon Chapter at the University of Tennessee at Chattanooga. 2025 Fraternity of the Year and Robert Adger Smythe Award recipients. Message us about rush.">
+<meta name="theme-color" content="#112E51">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23112E51'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-weight='900' font-size='30' fill='%237A1E33' stroke='%23C9A24A' stroke-width='2'%3E%CE%A0%CE%9A%CE%91%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://utcpike.com/">
+<meta property="og:title" content="Pi Kappa Alpha | Delta Epsilon Chapter at UTC">
+<meta property="og:description" content="2025 Fraternity of the Year. Find out what makes a PIKE and how to rush at UTC.">
+<meta property="og:image" content="https://utcpike.com/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/graduate@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/roboto-slab@5/900.css">
+<style>
+:root{
+  /* UTC */
+  --navy:#112E51;
+  --navy-deep:#0A1D35;
+  --utc-gold:#FDB736;
+  /* PIKE */
+  --garnet:#7A1E33;
+  --garnet-deep:#55121F;
+  --old-gold:#C9A24A;
+  --old-gold-pale:#EADBB0;
+  /* Neutrals */
+  --text:#DDE4ED;
+  --text-soft:#AEBBCB;
+  --white:#FFFFFF;
+  --ink:#13233A;
+  --ink-soft:#4A5A70;
+  --rule:#DDE3EA;
+  --display:"Graduate", Georgia, serif;
+  --body:"Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --letters:"Roboto Slab", Georgia, serif;
+  --max:1100px;
+  --seam:2px dashed rgba(201,162,74,.45);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--body);font-size:18px;line-height:1.55;color:var(--text);background:var(--navy-deep);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--utc-gold);outline-offset:3px;border-radius:4px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.wrap{width:min(100% - 40px, var(--max));margin-inline:auto}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.08;margin:0;color:var(--white)}
+h2{font-size:clamp(30px,7vw,50px);margin-bottom:18px}
+p{margin:0 0 1em;max-width:62ch}
+.lede{color:var(--text-soft);margin-bottom:28px}
+
+/* Knit fabric texture, navy by default, garnet when needed */
+.knit{
+  background-color:var(--navy);
+  background-image:
+    repeating-linear-gradient(45deg, rgba(255,255,255,.025) 0 2px, transparent 2px 7px),
+    repeating-linear-gradient(-45deg, rgba(0,0,0,.12) 0 2px, transparent 2px 7px);
+}
+.knit-garnet{background-color:var(--garnet-deep);color:var(--old-gold-pale)}
+.seam{border-top:var(--seam)}
+
+/* Top bar */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(10,29,53,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid rgba(201,162,74,.25)}
+.topbar-inner{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand svg{width:64px;height:28px;display:block}
+.brand-name{font-weight:600;color:var(--white);font-size:16px}
+.nav-links{display:flex;gap:26px;list-style:none;margin:0;padding:0}
+.nav-links a{text-decoration:none;font-weight:600;font-size:16px;color:var(--text)}
+.nav-links a:hover{color:var(--utc-gold)}
+.menu-btn{display:none;background:none;border:1px solid rgba(201,162,74,.55);border-radius:999px;padding:6px 16px;font-weight:600;font-size:15px;color:var(--text);cursor:pointer}
+@media (max-width:820px){
+  .menu-btn{display:block}
+  .nav-links{position:absolute;top:60px;left:0;right:0;flex-direction:column;gap:0;background:var(--navy-deep);max-height:0;overflow:hidden;transition:max-height .3s ease}
+  .nav-links.open{max-height:420px;border-bottom:var(--seam)}
+  .nav-links a{display:block;padding:16px 20px;font-size:18px;border-top:1px solid rgba(201,162,74,.15)}
+}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;padding:56px 0 64px;text-align:center}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 70% 55% at 50% 36%, rgba(40,84,138,.55), transparent 70%)}
+.hero-inner{position:relative}
+.patch-stage{perspective:900px;margin:0 auto;max-width:760px;touch-action:pan-y}
+.patch{transition:transform .18s ease-out;transform-style:preserve-3d;will-change:transform}
+.patch svg{width:100%;height:auto;display:block;overflow:visible}
+.l-letters{font-family:var(--letters);font-weight:900;font-size:300px;letter-spacing:22px}
+.l-shadow{fill:rgba(0,0,0,.45);stroke:rgba(0,0,0,.45);stroke-width:28;stroke-linejoin:round}
+.l-border{fill:var(--old-gold);stroke:var(--old-gold);stroke-width:26;stroke-linejoin:round}
+.l-stitch{fill:none;stroke:var(--garnet-deep);stroke-width:9;stroke-dasharray:10 7;stroke-linecap:round}
+.l-fill{fill:var(--garnet)}
+.sewing .l-stitch{animation:sew 1.8s cubic-bezier(.3,.6,.3,1) 1}
+@keyframes sew{from{stroke-dashoffset:320;opacity:.2}to{stroke-dashoffset:0;opacity:1}}
+.chapter{font-family:var(--display);color:var(--old-gold);font-size:clamp(22px,5vw,34px);margin:22px auto 8px;max-width:none}
+.school{font-size:clamp(17px,4vw,20px);color:var(--text);margin:0 auto 28px}
+.hero-ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.tilt-hint{font-size:14px;color:var(--text-soft);margin:22px auto 0}
+@media (hover:hover){.tilt-hint{display:none}}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:999px;font-weight:600;font-size:17px;text-decoration:none;cursor:pointer;transition:transform .12s ease, background-color .2s ease, color .2s ease, border-color .2s ease}
+.btn:active{transform:scale(.97)}
+.btn-gold{background:var(--utc-gold);color:var(--navy);border:2px solid var(--utc-gold)}
+.btn-gold:hover{background:#FFD07A;border-color:#FFD07A}
+.btn-line{background:transparent;color:var(--text);border:2px solid rgba(221,228,237,.5)}
+.btn-line:hover{border-color:var(--utc-gold);color:var(--white)}
+.btn-garnet{background:var(--garnet);color:var(--white);border:2px solid var(--garnet)}
+.btn-garnet:hover{background:var(--garnet-deep);border-color:var(--garnet-deep)}
+
+/* Sections */
+.section{padding:72px 0}
+.intro-grid{display:grid;gap:8px}
+@media (min-width:860px){.intro-grid{grid-template-columns:5fr 7fr;gap:56px;align-items:start}}
+.intro-grid p:last-child{margin-bottom:0}
+
+/* Awards as sewn patches */
+.patches{display:grid;grid-template-columns:1fr;gap:12px;margin:0;padding:0;list-style:none}
+@media (min-width:560px){.patches{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:960px){.patches{grid-template-columns:repeat(4,1fr);gap:16px}}
+.award{position:relative;background:var(--garnet);border-radius:16px;padding:20px 16px 18px;color:var(--old-gold-pale);box-shadow:0 6px 0 rgba(0,0,0,.25)}
+.award::before{content:"";position:absolute;inset:6px;border:2px dashed rgba(201,162,74,.8);border-radius:11px;pointer-events:none}
+.award-year{display:block;font-weight:600;font-size:14px;color:var(--old-gold);margin-bottom:6px}
+.award h3{font-size:clamp(19px,4.6vw,24px);color:var(--white);margin-bottom:8px}
+.award p{font-size:15px;line-height:1.45;margin:0;color:var(--old-gold-pale)}
+.facts{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:10px 40px}
+@media (min-width:760px){.facts{grid-template-columns:1fr 1fr}}
+.facts li{position:relative;padding-left:30px;font-size:18px}
+.facts li::before{content:"★";position:absolute;left:0;top:0;color:var(--utc-gold)}
+
+/* Pillars */
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0;padding:0;list-style:none}
+.tab{width:100%;background:transparent;border:0;border-bottom:2px solid rgba(201,162,74,.28);padding:14px 2px 12px;font-weight:600;font-size:clamp(14px,3.6vw,18px);color:var(--text-soft);cursor:pointer}
+.tab[aria-selected="true"]{color:var(--white);border-bottom:2px dashed var(--old-gold)}
+.tab:hover{color:var(--white)}
+.panel-wrap{position:relative;min-height:220px;margin-top:28px;touch-action:pan-y}
+.panel{display:none}
+.panel.active{display:block;animation:swap .35s ease}
+@keyframes swap{from{opacity:0;transform:translateX(var(--dir,16px))}to{opacity:1;transform:none}}
+.panel .panel-word{font-family:var(--display);font-size:clamp(44px,12vw,96px);color:var(--old-gold);line-height:1;margin:0 0 16px;max-width:none}
+.panel p{font-size:20px;color:var(--text)}
+.swipe-dots{display:flex;gap:8px;margin-top:14px}
+.swipe-dots span{width:8px;height:8px;border-radius:50%;background:rgba(201,162,74,.3)}
+.swipe-dots span.on{background:var(--old-gold)}
+
+/* Brotherhood, philanthropy, events on garnet */
+.knit-garnet h2{color:var(--white)}
+.trio{display:grid;gap:32px;margin-top:8px}
+@media (min-width:860px){.trio{grid-template-columns:repeat(3,1fr);gap:40px}}
+.trio h3{font-size:clamp(22px,5vw,26px);color:var(--old-gold);margin-bottom:10px;padding-bottom:10px;border-bottom:var(--seam)}
+.trio p{margin:0;color:var(--old-gold-pale)}
+
+/* Timeline */
+.timeline{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 20px 18px;margin:0 -20px;list-style:none;-webkit-overflow-scrolling:touch;scroll-padding-inline:20px;scrollbar-width:thin;scrollbar-color:rgba(201,162,74,.5) transparent}
+.timeline li{flex:0 0 78%;max-width:320px;scroll-snap-align:start;position:relative;padding-top:30px}
+@media (min-width:1000px){.timeline{overflow:visible;margin:0;padding:8px 0 0}.timeline li{flex:1 1 0}}
+.timeline li::before{content:"";position:absolute;top:9px;left:0;right:-14px;border-top:2px dashed rgba(201,162,74,.6)}
+.timeline li:last-child::before{right:0}
+.timeline li::after{content:"";position:absolute;top:2px;left:0;width:16px;height:16px;border-radius:50%;background:var(--utc-gold);box-shadow:0 0 0 4px var(--navy)}
+.t-year{font-family:var(--display);font-size:clamp(26px,6vw,34px);color:var(--old-gold);margin:0 0 8px;max-width:none}
+.timeline li p{font-size:17px;margin:0;color:var(--text)}
+.swipe-note{font-size:14px;color:var(--text-soft);margin:6px 0 0}
+@media (min-width:1000px){.swipe-note{display:none}}
+
+/* Instagram */
+.ig-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px;margin-bottom:24px}
+.ig-head p{margin:0;color:var(--text-soft)}
+.ig-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+@media (min-width:860px){.ig-grid{gap:10px}}
+.ig-tile{position:relative;aspect-ratio:1/1;overflow:hidden;border:0;padding:0;cursor:pointer;background:var(--navy-deep);display:block;text-decoration:none}
+.ig-tile img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+.ig-tile:hover img{transform:scale(1.05)}
+.ig-empty{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;background:repeating-linear-gradient(45deg, rgba(255,255,255,.03) 0 2px, transparent 2px 9px), var(--navy-deep);color:var(--text-soft);font-size:13px;font-weight:600;text-align:center;padding:8px}
+.ig-empty b{font-family:var(--letters);font-weight:900;font-size:clamp(22px,6vw,40px);color:rgba(122,30,51,.9);-webkit-text-stroke:1.5px rgba(201,162,74,.6);letter-spacing:2px}
+
+/* Rush on white */
+.paper{background:var(--white);color:var(--ink)}
+.paper h2{color:var(--navy)}
+.paper p{color:var(--ink-soft)}
+.paper a:not(.btn){color:var(--garnet)}
+.rush-grid{display:grid;gap:48px}
+@media (min-width:900px){.rush-grid{grid-template-columns:1fr 1fr;gap:72px}}
+.steps{list-style:none;margin:8px 0 0;padding:0;counter-reset:step}
+.steps li{position:relative;padding:0 0 28px 64px;counter-increment:step}
+.steps li::before{content:counter(step);position:absolute;left:0;top:-4px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-size:20px;color:var(--white);background:var(--garnet);box-shadow:0 0 0 3px var(--white), 0 0 0 5px var(--old-gold)}
+.steps li::after{content:"";position:absolute;left:21px;top:46px;bottom:0;border-left:2px dashed var(--old-gold)}
+.steps li:last-child::after{display:none}
+.steps li:last-child{padding-bottom:0}
+.steps h3{font-family:var(--body);font-weight:600;font-size:20px;color:var(--ink);margin:4px 0 6px;line-height:1.3}
+.steps p{margin:0;font-size:17px}
+.steps .btn{margin-top:14px}
+.faq{margin-top:8px;border-top:1px solid var(--rule)}
+.faq-item{border-bottom:1px solid var(--rule)}
+.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;background:none;border:0;padding:20px 0;text-align:left;cursor:pointer;font-weight:600;font-size:18px;color:var(--ink)}
+.faq-q .sign{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--old-gold);position:relative}
+.faq-q .sign::before,.faq-q .sign::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;background:var(--garnet);transform:translate(-50%,-50%);transition:transform .25s ease}
+.faq-q .sign::after{transform:translate(-50%,-50%) rotate(90deg)}
+.faq-q[aria-expanded="true"] .sign::after{transform:translate(-50%,-50%) rotate(0deg)}
+.faq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
+.faq-a > div{overflow:hidden}
+.faq-a p{font-size:17px;margin:0 0 20px}
+.faq-q[aria-expanded="true"] + .faq-a{grid-template-rows:1fr}
+.rush-cta{position:relative;margin-top:56px;padding:34px 28px;border-radius:18px;background:var(--garnet);display:grid;gap:18px}
+.rush-cta::before{content:"";position:absolute;inset:8px;border:2px dashed rgba(201,162,74,.7);border-radius:12px;pointer-events:none}
+.rush-cta h3{color:var(--white);font-size:clamp(26px,6vw,36px)}
+.paper .rush-cta p{color:var(--old-gold-pale);margin:0;font-size:19px}
+.rush-cta .actions{display:flex;flex-wrap:wrap;gap:12px;position:relative}
+.rush-cta .btn-line{color:var(--old-gold-pale);border-color:rgba(234,219,176,.6)}
+@media (min-width:900px){.rush-cta{grid-template-columns:1.2fr 1fr;align-items:center;padding:40px}}
+
+/* Alumni and parents */
+.two-col{display:grid;gap:36px}
+@media (min-width:860px){.two-col{grid-template-columns:1fr 1fr;gap:72px}}
+.two-col h3{font-size:clamp(22px,5vw,28px);color:var(--old-gold);margin-bottom:12px}
+.two-col p{margin:0}
+
+/* Footer */
+.footer{padding:40px 0 120px;border-top:var(--seam);font-size:16px;color:var(--text-soft);background:var(--navy-deep)}
+.footer-grid{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 32px}
+.footer p{margin:0}
+.footer a{color:var(--text)}
+@media (min-width:821px){.footer{padding-bottom:40px}}
+
+/* Sticky rush button on phones */
+.dock{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;transform:translateY(140%);transition:transform .3s ease}
+.dock.show{transform:none}
+.dock .btn{width:100%;box-shadow:0 10px 30px rgba(5,14,26,.5)}
+@media (min-width:821px){.dock{display:none}}
+
+/* Post viewer */
+.viewer{border:0;padding:0;background:transparent;max-width:min(92vw,560px);width:100%}
+.viewer::backdrop{background:rgba(5,14,26,.85)}
+.viewer-card{background:var(--navy-deep);border:1px solid rgba(201,162,74,.35);border-radius:16px;overflow:hidden;color:var(--text)}
+.viewer-card img{width:100%;max-height:62vh;object-fit:contain;background:#000}
+.viewer-body{padding:16px 18px 18px}
+.viewer-body p{font-size:16px;max-height:7.5em;overflow:auto}
+.viewer-actions{display:flex;gap:10px;flex-wrap:wrap}
+.viewer-actions .btn{min-height:44px;font-size:16px}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#top" aria-label="Pi Kappa Alpha at UTC, back to top">
+      <svg viewBox="0 0 150 64" aria-hidden="true">
+        <text x="75" y="52" text-anchor="middle" class="l-letters" style="font-size:58px;letter-spacing:4px;fill:#C9A24A;stroke:#C9A24A;stroke-width:7;stroke-linejoin:round">ΠΚΑ</text>
+        <text x="75" y="52" text-anchor="middle" class="l-letters" style="font-size:58px;letter-spacing:4px;fill:#7A1E33">ΠΚΑ</text>
+      </svg>
+      <span class="brand-name">Delta Epsilon</span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">Menu</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#awards">Awards</a></li>
+      <li><a href="#story">Our story</a></li>
+      <li><a href="#life">Life at PIKE</a></li>
+      <li><a href="#rush">Rush</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero knit">
+    <div class="wrap hero-inner">
+      <h1 class="sr-only">Pi Kappa Alpha, Delta Epsilon Chapter</h1>
+      <div class="patch-stage" id="patchStage">
+        <div class="patch" id="patch" aria-hidden="true">
+          <svg viewBox="0 0 900 340" class="sewing">
+            <defs>
+              <filter id="felt" x="-5%" y="-5%" width="110%" height="110%">
+                <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="4" result="noise"/>
+                <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.5" xChannelSelector="R" yChannelSelector="G" result="fuzzy"/>
+                <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0.55 0 0 0 -0.2" result="grain"/>
+                <feComposite in="grain" in2="fuzzy" operator="in" result="grainIn"/>
+                <feMerge><feMergeNode in="fuzzy"/><feMergeNode in="grainIn"/></feMerge>
+              </filter>
+            </defs>
+            <text class="l-letters l-shadow" x="458" y="283" text-anchor="middle">ΠΚΑ</text>
+            <text class="l-letters l-border" x="450" y="275" text-anchor="middle">ΠΚΑ</text>
+            <text class="l-letters l-stitch" x="450" y="275" text-anchor="middle">ΠΚΑ</text>
+            <text class="l-letters l-fill" x="450" y="275" text-anchor="middle" filter="url(#felt)">ΠΚΑ</text>
+          </svg>
+        </div>
+      </div>
+      <p class="chapter">Delta Epsilon Chapter</p>
+      <p class="school">Courage to be more. Pi Kappa Alpha at the University of Tennessee at Chattanooga since 1947.</p>
+      <div class="hero-ctas" id="heroCtas">
+        <a class="btn btn-gold" href="https://ig.me/m/utcpike">Message us about rush</a>
+        <a class="btn btn-line" href="#about">See what we're about</a>
+      </div>
+      <p class="tilt-hint">Drag the letters</p>
+    </div>
+  </section>
+
+  <section class="section knit seam" id="about">
+    <div class="wrap intro-grid">
+      <h2>Who we are</h2>
+      <div>
+        <p>The Delta Epsilon Chapter of Pi Kappa Alpha is defined by results, not claims. We're the largest chapter at UTC and one of its most established fraternities, built on strong alumni traditions and decades of campus leadership.</p>
+        <p>If you want brothers who push you in the classroom, show up for you on the field and stay your friends long after graduation, you're in the right place.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section knit seam" id="awards">
+    <div class="wrap">
+      <h2>Recognized for results</h2>
+      <ul class="patches">
+        <li class="award">
+          <span class="award-year">2025</span>
+          <h3>Fraternity of the Year</h3>
+        </li>
+        <li class="award">
+          <span class="award-year">2025</span>
+          <h3>Robert Adger Smythe Award</h3>
+          <p>PIKE's highest international honor, given only to chapters at elite standards in leadership, academics and operations.</p>
+        </li>
+        <li class="award">
+          <span class="award-year">Worldwide</span>
+          <h3>Top 3 of all PIKE chapters</h3>
+          <p>A performance score of 146 out of 147.</p>
+        </li>
+        <li class="award">
+          <span class="award-year">2025</span>
+          <h3>Best Brotherhood Award</h3>
+        </li>
+      </ul>
+      <ul class="facts">
+        <li>Highest cumulative GPA of all UTC fraternities</li>
+        <li>Largest chapter at UTC</li>
+        <li>Lowest dropout rate of all UTC fraternities</li>
+        <li>Most actives on the President's and Dean's Lists</li>
+        <li>Only fraternity house on sorority row</li>
+        <li>Strongest social presence at UTC</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section knit seam" id="pillars">
+    <div class="wrap">
+      <h2>What makes a PIKE</h2>
+      <p class="lede">We live by four pillars: scholars, leaders, athletes and gentlemen.</p>
+      <ul class="tabs" role="tablist" aria-label="What makes a PIKE">
+        <li role="presentation"><button class="tab" role="tab" id="t-scholar" aria-controls="p-scholar" aria-selected="true">Scholar</button></li>
+        <li role="presentation"><button class="tab" role="tab" id="t-leader" aria-controls="p-leader" aria-selected="false" tabindex="-1">Leader</button></li>
+        <li role="presentation"><button class="tab" role="tab" id="t-athlete" aria-controls="p-athlete" aria-selected="false" tabindex="-1">Athlete</button></li>
+        <li role="presentation"><button class="tab" role="tab" id="t-gentleman" aria-controls="p-gentleman" aria-selected="false" tabindex="-1">Gentleman</button></li>
+      </ul>
+      <div class="panel-wrap" id="panelWrap">
+        <div class="panel active" role="tabpanel" id="p-scholar" aria-labelledby="t-scholar">
+          <p class="panel-word">Scholar</p>
+          <p>PIKE holds the top academic ranking among UTC fraternities, with the only chapter GPA above 3.0. Our brothers are regulars on the President's and Dean's Lists.</p>
+        </div>
+        <div class="panel" role="tabpanel" id="p-leader" aria-labelledby="t-leader" hidden>
+          <p class="panel-word">Leader</p>
+          <p>Brothers hold leadership positions in more than 15 campus organizations.</p>
+        </div>
+        <div class="panel" role="tabpanel" id="p-athlete" aria-labelledby="t-athlete" hidden>
+          <p class="panel-word">Athlete</p>
+          <p>We're consistent intramural champions. This year PIKE won two thirds of the fraternity intramural championships at UTC.</p>
+        </div>
+        <div class="panel" role="tabpanel" id="p-gentleman" aria-labelledby="t-gentleman" hidden>
+          <p class="panel-word">Gentleman</p>
+          <p>We pride ourselves on strong relationships with the women on our campus, and we host frequent gatherings with our sorority next-door neighbors.</p>
+        </div>
+        <div class="swipe-dots" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section knit knit-garnet seam" id="brotherhood">
+    <div class="wrap">
+      <h2>Brotherhood, philanthropy and events</h2>
+      <div class="trio">
+        <div>
+          <h3>Brotherhood</h3>
+          <p>College gets stressful. We regularly get together as brothers to take a break and spend time with each other.</p>
+        </div>
+        <div>
+          <h3>Philanthropy</h3>
+          <p>Each semester we host events with the Chattanooga Fire Department and the JED Foundation to support men's mental health. In recent years we've raised more than $20,000 each semester.</p>
+        </div>
+        <div>
+          <h3>Social events</h3>
+          <p>Through our relationships with the sororities and the rest of Greek life, we host safe, fun events for our brothers.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section knit seam" id="story">
+    <div class="wrap">
+      <h2>Our story</h2>
+      <ol class="timeline">
+        <li><p class="t-year">1868</p><p>Pi Kappa Alpha is founded on March 1 at the University of Virginia.</p></li>
+        <li><p class="t-year">1920s</p><p>Our chapter starts at UTC as Alpha Lambda Tau.</p></li>
+        <li><p class="t-year">1947</p><p>When Alpha Lambda Tau's national organization dissolves, the brothers petition Pi Kappa Alpha. Delta Epsilon is chartered on June 7 and becomes one of UTC's "Big Four" fraternities.</p></li>
+        <li><p class="t-year">1970s and 80s</p><p>The chapter loses its original home, the Yellow Deli house in Fort Wood.</p></li>
+        <li><p class="t-year">Today</p><p>Alumni support builds our new house, the only fraternity house on sorority row. PIKE now has 225 active chapters, and UTC is one of them.</p></li>
+      </ol>
+      <p class="swipe-note">Swipe to see more</p>
+    </div>
+  </section>
+
+  <section class="section knit seam" id="life">
+    <div class="wrap">
+      <div class="ig-head">
+        <div>
+          <h2>Life at PIKE</h2>
+          <p>Our latest posts from @utcpike. This updates every time we post.</p>
+        </div>
+        <a class="btn btn-line" href="https://www.instagram.com/utcpike" target="_blank" rel="noopener">Follow @utcpike</a>
+      </div>
+      <div class="ig-grid" id="igGrid" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="section paper" id="rush">
+    <div class="wrap">
+      <div class="rush-grid">
+        <div>
+          <h2>How to rush PIKE</h2>
+          <ol class="steps">
+            <li>
+              <h3>Follow us and send a message</h3>
+              <p>Follow @utcpike and send us a DM. A brother will get back to you with what's coming up.</p>
+              <a class="btn btn-garnet" href="https://ig.me/m/utcpike">Message us on Instagram</a>
+            </li>
+            <li>
+              <h3>Come meet the guys</h3>
+              <p>Stop by our events and get to know the brothers before you decide anything.</p>
+            </li>
+            <li>
+              <h3>Register with UTC</h3>
+              <p>Fraternity recruitment at UTC runs through the Interfraternity Council. Sign up and check the requirements on <a href="https://www.utc.edu/fraternity-sorority-life" target="_blank" rel="noopener">UTC's Fraternity and Sorority Life site</a>.</p>
+            </li>
+            <li>
+              <h3>Bid day</h3>
+              <p>If it's a fit both ways, you'll get a bid to join the chapter.</p>
+            </li>
+          </ol>
+        </div>
+        <div>
+          <h2>Questions guys ask</h2>
+          <div class="faq">
+            <div class="faq-item">
+              <button class="faq-q" aria-expanded="false">Do I need to know someone in the chapter?<span class="sign" aria-hidden="true"></span></button>
+              <div class="faq-a"><div><p>No. Plenty of guys rush without knowing anyone. Message us and we'll connect you with a brother.</p></div></div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-q" aria-expanded="false">When is recruitment?<span class="sign" aria-hidden="true"></span></button>
+              <div class="faq-a"><div><p>UTC's Interfraternity Council sets the official dates each semester, but you can reach out anytime. Message us and we'll tell you what's coming up.</p></div></div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-q" aria-expanded="false">What does it cost?<span class="sign" aria-hidden="true"></span></button>
+              <div class="faq-a"><div><p>Dues cover chapter events, operations and national fees. Ask us and we'll walk you through the real numbers before you commit to anything.</p></div></div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-q" aria-expanded="false">Where is the chapter house?<span class="sign" aria-hidden="true"></span></button>
+              <div class="faq-a"><div><p>1117 E. 11th St., Chattanooga, TN 37403. It's the only fraternity house on sorority row.</p></div></div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-q" aria-expanded="false">I'm a parent. Who can I talk to?<span class="sign" aria-hidden="true"></span></button>
+              <div class="faq-a"><div><p>Email our recruitment chairmen at <a href="mailto:recruitmentchairdeltaepsilon@gmail.com">recruitmentchairdeltaepsilon@gmail.com</a>, or visit our <a href="https://deltaepsilon.pikes.org" target="_blank" rel="noopener">official chapter page</a>.</p></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="rush-cta">
+        <div>
+          <h3>Courage to be more</h3>
+          <p>Talk to our recruitment chairmen, Jack Barnes and Colin Hoffman. Send a message or an email and one of them will get back to you.</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-gold" href="https://ig.me/m/utcpike">Message us on Instagram</a>
+          <a class="btn btn-line" href="mailto:recruitmentchairdeltaepsilon@gmail.com">Email recruitment</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section knit" id="alumni">
+    <div class="wrap two-col">
+      <div>
+        <h3>Alumni</h3>
+        <p>Stay connected through the Delta Epsilon Alumni Association. Questions or ideas? Email <a href="mailto:utcpikealumni@gmail.com">utcpikealumni@gmail.com</a>.</p>
+      </div>
+      <div>
+        <h3>Parents and families</h3>
+        <p>Learn more about the chapter and Pi Kappa Alpha on our <a href="https://deltaepsilon.pikes.org" target="_blank" rel="noopener">official chapter page</a>, or email <a href="mailto:recruitmentchairdeltaepsilon@gmail.com">recruitment</a>.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <p>Pi Kappa Alpha, Delta Epsilon Chapter<br>1117 E. 11th St., Chattanooga, TN 37403</p>
+    <p><a href="https://www.instagram.com/utcpike" target="_blank" rel="noopener">Instagram @utcpike</a><br><a href="mailto:recruitmentchairdeltaepsilon@gmail.com">recruitmentchairdeltaepsilon@gmail.com</a><br><a href="https://deltaepsilon.pikes.org" target="_blank" rel="noopener">Official chapter page</a></p>
+  </div>
+</footer>
+
+<div class="dock" id="dock">
+  <a class="btn btn-gold" href="https://ig.me/m/utcpike">Message us about rush</a>
+</div>
+
+<dialog class="viewer" id="viewer" aria-label="Instagram post">
+  <div class="viewer-card">
+    <img id="viewerImg" alt="">
+    <div class="viewer-body">
+      <p id="viewerCaption"></p>
+      <div class="viewer-actions">
+        <a class="btn btn-gold" id="viewerLink" href="#" target="_blank" rel="noopener">Open on Instagram</a>
+        <button class="btn btn-line" id="viewerClose">Close</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+// Settings the next webmaster may need to change
+const CONFIG = {
+  instagram: "utcpike",
+  // Paste the Behold JSON feed link here once the feed is set up
+  beholdFeedUrl: ""
+};
+
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* Mobile menu */
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+const setMenu = open => {
+  navLinks.classList.toggle("open", open);
+  menuBtn.setAttribute("aria-expanded", open);
+  menuBtn.textContent = open ? "Close" : "Menu";
+};
+menuBtn.addEventListener("click", () => setMenu(!navLinks.classList.contains("open")));
+navLinks.querySelectorAll("a").forEach(a => a.addEventListener("click", () => setMenu(false)));
+
+/* Letters tilt when dragged or hovered */
+const stage = document.getElementById("patchStage");
+const patch = document.getElementById("patch");
+if (!reduceMotion) {
+  const tilt = (x, y) => {
+    const r = stage.getBoundingClientRect();
+    const px = Math.max(-1, Math.min(1, (x - r.left) / r.width * 2 - 1));
+    const py = Math.max(-1, Math.min(1, (y - r.top) / r.height * 2 - 1));
+    patch.style.transform = `rotateY(${px * 16}deg) rotateX(${-py * 14}deg) scale(1.02)`;
+  };
+  const reset = () => { patch.style.transform = ""; };
+  stage.addEventListener("pointermove", e => tilt(e.clientX, e.clientY));
+  ["pointerleave","pointerup","pointercancel"].forEach(ev => stage.addEventListener(ev, reset));
+}
+
+/* Pillar tabs with swipe */
+const tabs = [...document.querySelectorAll(".tab")];
+const panels = tabs.map(t => document.getElementById(t.getAttribute("aria-controls")));
+const dots = [...document.querySelectorAll(".swipe-dots span")];
+let current = 0;
+function selectTab(i, focus) {
+  if (i === current) return;
+  const dir = i > current ? "16px" : "-16px";
+  tabs.forEach((t, n) => {
+    const on = n === i;
+    t.setAttribute("aria-selected", on);
+    t.tabIndex = on ? 0 : -1;
+    panels[n].hidden = !on;
+    panels[n].classList.toggle("active", on);
+    dots[n].classList.toggle("on", on);
+  });
+  panels[i].style.setProperty("--dir", dir);
+  current = i;
+  if (focus) tabs[i].focus();
+}
+tabs.forEach((t, i) => {
+  t.addEventListener("click", () => selectTab(i));
+  t.addEventListener("keydown", e => {
+    if (e.key === "ArrowRight") selectTab((current + 1) % tabs.length, true);
+    if (e.key === "ArrowLeft") selectTab((current - 1 + tabs.length) % tabs.length, true);
+  });
+});
+const panelWrap = document.getElementById("panelWrap");
+let sx = null, sy = null;
+panelWrap.addEventListener("touchstart", e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, {passive:true});
+panelWrap.addEventListener("touchend", e => {
+  if (sx === null) return;
+  const dx = e.changedTouches[0].clientX - sx;
+  const dy = e.changedTouches[0].clientY - sy;
+  if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+    selectTab(dx < 0 ? Math.min(current + 1, tabs.length - 1) : Math.max(current - 1, 0));
+  }
+  sx = sy = null;
+});
+
+/* FAQ */
+document.querySelectorAll(".faq-q").forEach(q => {
+  q.addEventListener("click", () => q.setAttribute("aria-expanded", q.getAttribute("aria-expanded") !== "true"));
+});
+
+/* Sticky rush button after the hero buttons scroll away */
+const dock = document.getElementById("dock");
+const heroCtas = document.getElementById("heroCtas");
+const rushCta = document.querySelector(".rush-cta");
+let heroGone = false, rushVisible = false;
+const updateDock = () => dock.classList.toggle("show", heroGone && !rushVisible);
+new IntersectionObserver(([e]) => { heroGone = !e.isIntersecting && e.boundingClientRect.top < 0; updateDock(); }).observe(heroCtas);
+new IntersectionObserver(([e]) => { rushVisible = e.isIntersecting; updateDock(); }).observe(rushCta);
+
+/* Instagram feed */
+const grid = document.getElementById("igGrid");
+const viewer = document.getElementById("viewer");
+const profileUrl = `https://www.instagram.com/${CONFIG.instagram}`;
+function showEmpty() {
+  grid.innerHTML = "";
+  for (let i = 0; i < 6; i++) {
+    const a = document.createElement("a");
+    a.className = "ig-tile ig-empty";
+    a.href = profileUrl; a.target = "_blank"; a.rel = "noopener";
+    a.innerHTML = `<b>ΠΚΑ</b><span>See our posts on Instagram</span>`;
+    a.setAttribute("aria-label", "See our posts on Instagram");
+    grid.appendChild(a);
+  }
+}
+function openPost(post) {
+  const img = post.sizes?.large?.mediaUrl || post.sizes?.full?.mediaUrl || post.mediaUrl || post.thumbnailUrl;
+  const vImg = document.getElementById("viewerImg");
+  vImg.src = img;
+  vImg.alt = post.altText || "Instagram post from @" + CONFIG.instagram;
+  document.getElementById("viewerCaption").textContent = post.prunedCaption || post.caption || "";
+  document.getElementById("viewerLink").href = post.permalink || profileUrl;
+  viewer.showModal();
+}
+document.getElementById("viewerClose").addEventListener("click", () => viewer.close());
+viewer.addEventListener("click", e => { if (e.target === viewer) viewer.close(); });
+async function loadFeed() {
+  if (!CONFIG.beholdFeedUrl) { showEmpty(); return; }
+  try {
+    const res = await fetch(CONFIG.beholdFeedUrl);
+    const data = await res.json();
+    const posts = (Array.isArray(data) ? data : (data.posts || [])).slice(0, 6);
+    if (!posts.length) throw new Error("No posts");
+    grid.innerHTML = "";
+    posts.forEach(post => {
+      const thumb = post.sizes?.medium?.mediaUrl || post.thumbnailUrl || post.mediaUrl;
+      const b = document.createElement("button");
+      b.className = "ig-tile";
+      b.setAttribute("aria-label", "Open Instagram post");
+      const im = document.createElement("img");
+      im.src = thumb; im.alt = post.altText || ""; im.loading = "lazy";
+      b.appendChild(im);
+      b.addEventListener("click", () => openPost(post));
+      grid.appendChild(b);
+    });
+  } catch (err) {
+    showEmpty();
+  }
+}
+loadFeed();
+</script>
+</body>
+</html>
