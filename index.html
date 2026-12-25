@@ -161,6 +161,9 @@ p{margin:0 0 1em;max-width:62ch}
 .timeline li::after{content:"";position:absolute;top:2px;left:0;width:16px;height:16px;border-radius:50%;background:var(--utc-gold);box-shadow:0 0 0 4px var(--navy)}
 .t-year{font-family:var(--display);font-size:clamp(26px,6vw,34px);color:var(--old-gold);margin:0 0 8px;max-width:none}
 .timeline li p{font-size:17px;margin:0;color:var(--text)}
+.t-photo{margin:16px 0 0}
+.t-photo img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:12px;background:var(--navy-deep);box-shadow:0 10px 22px rgba(0,0,0,.3)}
+.t-photo figcaption{margin-top:8px;font-size:14px;color:var(--old-gold-pale)}
 .swipe-note{display:flex;align-items:center;gap:10px;margin:0 0 18px;padding:8px 16px;background:none;border:2px solid rgba(201,162,74,.55);border-radius:999px;font-weight:600;font-size:15px;color:var(--old-gold);cursor:pointer;transition:opacity .4s ease}
 .swipe-arrow{flex:none;animation:nudge 1.4s ease-in-out infinite}
 @keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}
@@ -445,10 +448,11 @@ p{margin:0 0 1em;max-width:62ch}
       <h2>Our story</h2>
       <button class="swipe-note" type="button" id="swipeNote">Swipe to see more <svg class="swipe-arrow" viewBox="0 0 28 12" width="28" height="12" aria-hidden="true"><path d="M1 6h24M20 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <ol class="timeline">
-        <li><p class="t-year">1868</p><p>Pi Kappa Alpha is founded on March 1 at the University of Virginia.</p></li>
+        <li><p class="t-year">1868</p><p>Pi Kappa Alpha is founded on March 1 in Room 47 of West Range at the University of Virginia by six students: Robertson Howard, Julian Edward Wood, James Benjamin Sclater Jr., Frederick Southgate Taylor, Littleton Waller Tazewell Bradford and William Alexander.</p><figure class="t-photo"><img src="history/room-47.svg" alt="The door of Room 47 on West Range at the University of Virginia" width="480" height="600" loading="lazy"><figcaption>Room 47, West Range</figcaption></figure></li>
         <li><p class="t-year">1920s</p><p>Our chapter starts at UTC as Alpha Lambda Tau.</p></li>
-        <li><p class="t-year">1947</p><p>When Alpha Lambda Tau's national organization dissolves, the brothers petition Pi Kappa Alpha. Delta Epsilon is chartered on June 7 and becomes one of UTC's "Big Four" fraternities.</p></li>
+        <li><p class="t-year">1947</p><p>When Alpha Lambda Tau's national organization dissolves, the brothers petition Pi Kappa Alpha. Brothers from PIKE's Sigma and Zeta chapters initiate them in late May, and Delta Epsilon is chartered at the Read House on June 7. It becomes one of UTC's "Big Four" fraternities with Sigma Chi, Lambda Chi Alpha and Kappa Sigma.</p></li>
         <li><p class="t-year">1970s and 80s</p><p>The chapter loses its original home, the Yellow Deli house in Fort Wood.</p></li>
+        <li><p class="t-year">1997</p><p>Delta Epsilon is rechartered, six years after the chapter closed in 1991.</p></li>
         <li><p class="t-year">Today</p><p>Alumni support builds our new house, the only fraternity house on sorority row. PIKE now has 225 active chapters, and UTC is one of them.</p></li>
       </ol>
     </div>
