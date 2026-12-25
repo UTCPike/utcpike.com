@@ -8,7 +8,7 @@ The website for Pi Kappa Alpha, Delta Epsilon Chapter at UTC.
 - The domain is registered at Spaceship. Renew it every year so the site stays up.
 - The site runs off @utcpike. Twice a day, a free GitHub program (Actions tab, "Update from Instagram") checks the chapter's Instagram:
   - New posts and photos go into **What's new** and the photos around the site (saved in `media/` and `data/posts.json`).
-  - When a post announces new officers, Google's Gemini AI reads the graphic and caption and updates the **Exec board**, the **recruitment chairmen** and the **DM buttons** (saved in `data/officers.json`).
+  - When a post announces new officers, Google's Gemini AI reads the graphic and caption and updates the **Exec board** (names and year), the **recruitment chairmen** and the **DM buttons** (saved in `data/officers.json`).
 - You don't need to touch the website when the chapter posts.
 - The logo is `logo.svg`. The browser tab icon, phone home-screen icon and link preview picture are made from it automatically (Actions tab, "Make icons from the logo").
 
@@ -25,10 +25,22 @@ The AI reads names off the graphic, so a normal announcement graphic works. It h
 If the AI ever gets a name wrong, fix it by hand: open `data/officers.json`, tap the pencil, change the name, and tap **Commit changes**. Each officer looks like this:
 
 ```
-{ "position": "Recruitment Chairman", "name": "Brooks Gudger", "instagram": "brooksgudger", "phone": "(423) 637-4102" }
+{ "position": "Recruitment Chairman", "name": "Brooks Gudger", "photo": "exec/brooks-gudger.svg", "instagram": "brooksgudger", "phone": "(423) 637-4102" }
 ```
 
+The year next to the exec board is `"term"` at the top of the same file.
+
 Anyone whose position includes "Recruitment" shows up in the rush box, and the DM buttons pick one of them at random. `data/ai-log.json` shows what the AI decided for each post.
+
+## Exec board photos
+
+When every officer has a headshot, the exec board is a swipeable row of photos. When a new board is announced on Instagram, the site goes back to a plain list of names until the new headshots are added.
+
+To add or change a headshot:
+
+1. Open the `exec` folder, tap **Add file > Upload files**, and upload the photo (a portrait shot works best).
+2. Open `data/officers.json`, tap the pencil, and put the file's name in that person's `"photo"`, for example `"photo": "exec/max-kidd.jpg"`.
+3. Tap **Commit changes**. Once every officer has a photo, the photo row comes back.
 
 ## Other quick edits (you can do these from your phone)
 
