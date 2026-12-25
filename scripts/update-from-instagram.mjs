@@ -97,10 +97,12 @@ If it does, list every officer named in the image(s) or the caption, with their 
 
 Set "scope" to "full_board" if the post shows the whole executive board, or "partial" if it only announces some positions.
 
-Return only JSON in this exact shape:
-{"is_officer_announcement": true or false, "scope": "full_board" or "partial", "confidence": a number from 0 to 1, "officers": [{"position": "", "name": "", "instagram": "", "phone": ""}]}
+Set "term" to the years the board serves if the post says them (for example "2027-2028"), or "" if it does not.
 
-Use empty strings for anything unknown. Never guess a name that is not visible. If the post is not an officer announcement, return {"is_officer_announcement": false, "scope": "partial", "confidence": 1, "officers": []}.`;
+Return only JSON in this exact shape:
+{"is_officer_announcement": true or false, "scope": "full_board" or "partial", "term": "", "confidence": a number from 0 to 1, "officers": [{"position": "", "name": "", "instagram": "", "phone": ""}]}
+
+Use empty strings for anything unknown. Never guess a name that is not visible. If the post is not an officer announcement, return {"is_officer_announcement": false, "scope": "partial", "term": "", "confidence": 1, "officers": []}.`;
 
 async function askGemini(post) {
   if (!GEMINI_KEY) return null;
@@ -177,6 +179,17 @@ function mergeOfficers(current, found, scope) {
     officers = (current.officers || []).filter(o => !replaced.has(normPos(o.position))).concat(fresh);
   }
   return officers.sort((a, b) => rankOf(a.position) - rankOf(b.position));
+}
+
+// The years a new board serves, like "2027-2028". Uses what the post says, or else the
+// date it was posted: boards announced from July to December serve that year and the
+// next; boards announced from January to June serve the year before and that year.
+function termFor(aiTerm, timestamp) {
+  const m = String(aiTerm || "").match(/(20\d\d)\s*[-–—\/]\s*(20)?(\d\d)\b/);
+  if (m) return `${m[1]}-${m[2] ? m[2] + m[3] : m[1].slice(0, 2) + m[3]}`;
+  const d = new Date(timestamp || Date.now());
+  const y = d.getUTCFullYear();
+  return d.getUTCMonth() >= 6 ? `${y}-${y + 1}` : `${y - 1}-${y}`;
 }
 
 // ---------- Main ----------
@@ -256,6 +269,7 @@ async function main() {
 
     if (found.length) {
       officers.officers = mergeOfficers(officers, found, scope);
+      if (scope === "full_board") officers.term = termFor(result?.term, post.timestamp);
       officers.updated = (post.timestamp || new Date().toISOString()).slice(0, 10);
       officers.source = post.permalink || "";
       officersChanged = true;
