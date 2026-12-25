@@ -6,18 +6,19 @@
 <title>Pi Kappa Alpha | Delta Epsilon Chapter at UTC</title>
 <meta name="description" content="Pi Kappa Alpha, Delta Epsilon Chapter at the University of Tennessee at Chattanooga. 2025 Fraternity of the Year and Robert Adger Smythe Award recipients. Message us about rush.">
 <meta name="theme-color" content="#112E51">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23112E51'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-weight='900' font-size='30' fill='%237A1E33' stroke='%23C9A24A' stroke-width='2'%3E%CE%A0%CE%9A%CE%91%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.utcpike.com/">
 <meta property="og:title" content="Pi Kappa Alpha | Delta Epsilon Chapter at UTC">
 <meta property="og:description" content="2025 Fraternity of the Year. Find out what makes a PIKE and how to rush at UTC.">
-<meta property="og:image" content="https://www.utcpike.com/og.jpg">
+<meta property="og:image" content="https://www.utcpike.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/graduate@5/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow@5/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow@5/600.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/roboto-slab@5/900.css">
 <style>
 :root{
   /* UTC */
@@ -38,7 +39,6 @@
   --rule:#DDE3EA;
   --display:"Graduate", Georgia, serif;
   --body:"Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --letters:"Roboto Slab", Georgia, serif;
   --max:1100px;
   --seam:2px dashed rgba(201,162,74,.45);
 }
@@ -70,7 +70,7 @@ p{margin:0 0 1em;max-width:62ch}
 .topbar{position:sticky;top:0;z-index:50;background:rgba(10,29,53,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid rgba(201,162,74,.25)}
 .topbar-inner{display:flex;align-items:center;justify-content:space-between;height:60px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
-.brand svg{width:64px;height:28px;display:block}
+.brand img{width:41px;height:40px;display:block}
 .brand-name{font-weight:600;color:var(--white);font-size:16px}
 .nav-links{display:flex;gap:26px;list-style:none;margin:0;padding:0}
 .nav-links a{text-decoration:none;font-weight:600;font-size:16px;color:var(--text)}
@@ -92,16 +92,9 @@ p{margin:0 0 1em;max-width:62ch}
 .hero-mosaic img{width:100%;height:100%;object-fit:cover}
 .hero-mosaic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg, rgba(17,46,81,.72), rgba(17,46,81,.88) 65%, var(--navy))}
 .hero.has-photos .hero-mosaic{opacity:1}
-.patch-stage{perspective:900px;margin:0 auto;max-width:760px;touch-action:pan-y}
+.patch-stage{perspective:900px;margin:0 auto;width:min(78%,420px);touch-action:pan-y}
 .patch{transition:transform .18s ease-out;transform-style:preserve-3d;will-change:transform}
-.patch svg{width:100%;height:auto;display:block;overflow:visible}
-.l-letters{font-family:var(--letters);font-weight:900;font-size:300px;letter-spacing:22px}
-.l-shadow{fill:rgba(0,0,0,.45);stroke:rgba(0,0,0,.45);stroke-width:28;stroke-linejoin:round}
-.l-border{fill:var(--old-gold);stroke:var(--old-gold);stroke-width:26;stroke-linejoin:round}
-.l-stitch{fill:none;stroke:var(--garnet-deep);stroke-width:9;stroke-dasharray:10 7;stroke-linecap:round}
-.l-fill{fill:var(--garnet)}
-.sewing .l-stitch{animation:sew 1.8s cubic-bezier(.3,.6,.3,1) 1}
-@keyframes sew{from{stroke-dashoffset:320;opacity:.2}to{stroke-dashoffset:0;opacity:1}}
+.patch img{width:100%;height:auto;display:block;filter:drop-shadow(0 12px 22px rgba(0,0,0,.4));-webkit-user-drag:none;user-select:none}
 .chapter{font-family:var(--display);color:var(--old-gold);font-size:clamp(22px,5vw,34px);margin:22px auto 8px;max-width:none}
 .school{font-size:clamp(17px,4vw,20px);color:var(--text);margin:0 auto 28px}
 .hero-ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
@@ -191,7 +184,7 @@ p{margin:0 0 1em;max-width:62ch}
 .strip .photo{flex:0 0 40%;max-width:220px;aspect-ratio:1/1;scroll-snap-align:start}
 @media (min-width:860px){.strip{margin:14px 0 0;padding:0 0 10px}.strip .photo{flex-basis:18%}}
 .new-empty{display:grid;justify-items:center;gap:12px;text-align:center;padding:36px 20px;border:2px dashed rgba(201,162,74,.4);border-radius:18px}
-.new-empty b{font-family:var(--letters);font-weight:900;font-size:44px;color:var(--garnet);-webkit-text-stroke:1.5px var(--old-gold);letter-spacing:3px}
+.new-empty img{width:96px;height:auto}
 .new-empty p{margin:0;color:var(--text-soft)}
 .trio-photos{display:none;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:36px}
 .trio-photos.show{display:grid}
@@ -285,10 +278,7 @@ p{margin:0 0 1em;max-width:62ch}
 <header class="topbar">
   <div class="wrap topbar-inner">
     <a class="brand" href="#top" aria-label="Pi Kappa Alpha at UTC, back to top">
-      <svg viewBox="0 0 150 64" aria-hidden="true">
-        <text x="75" y="52" text-anchor="middle" class="l-letters" style="font-size:58px;letter-spacing:4px;fill:#C9A24A;stroke:#C9A24A;stroke-width:7;stroke-linejoin:round">ΠΚΑ</text>
-        <text x="75" y="52" text-anchor="middle" class="l-letters" style="font-size:58px;letter-spacing:4px;fill:#7A1E33">ΠΚΑ</text>
-      </svg>
+      <img src="logo.svg" alt="" width="41" height="40">
       <span class="brand-name">Delta Epsilon</span>
     </a>
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">Menu</button>
@@ -309,21 +299,7 @@ p{margin:0 0 1em;max-width:62ch}
       <h1 class="sr-only">Pi Kappa Alpha, Delta Epsilon Chapter</h1>
       <div class="patch-stage" id="patchStage">
         <div class="patch" id="patch" aria-hidden="true">
-          <svg viewBox="0 0 900 340" class="sewing">
-            <defs>
-              <filter id="felt" x="-5%" y="-5%" width="110%" height="110%">
-                <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="4" result="noise"/>
-                <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.5" xChannelSelector="R" yChannelSelector="G" result="fuzzy"/>
-                <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0.55 0 0 0 -0.2" result="grain"/>
-                <feComposite in="grain" in2="fuzzy" operator="in" result="grainIn"/>
-                <feMerge><feMergeNode in="fuzzy"/><feMergeNode in="grainIn"/></feMerge>
-              </filter>
-            </defs>
-            <text class="l-letters l-shadow" x="458" y="283" text-anchor="middle">ΠΚΑ</text>
-            <text class="l-letters l-border" x="450" y="275" text-anchor="middle">ΠΚΑ</text>
-            <text class="l-letters l-stitch" x="450" y="275" text-anchor="middle">ΠΚΑ</text>
-            <text class="l-letters l-fill" x="450" y="275" text-anchor="middle" filter="url(#felt)">ΠΚΑ</text>
-          </svg>
+          <img src="logo.svg" alt="" width="921" height="901" draggable="false">
         </div>
       </div>
       <p class="chapter">Delta Epsilon Chapter</p>
@@ -332,7 +308,7 @@ p{margin:0 0 1em;max-width:62ch}
         <a class="btn btn-gold" href="#about">See what we're about</a>
         <a class="btn btn-line" href="#new">What's new</a>
       </div>
-      <p class="tilt-hint">Drag the letters</p>
+      <p class="tilt-hint">Drag the logo</p>
     </div>
   </section>
 
@@ -357,7 +333,7 @@ p{margin:0 0 1em;max-width:62ch}
         <a class="btn btn-line" href="https://www.instagram.com/utcpike" target="_blank" rel="noopener">Follow @utcpike</a>
       </div>
       <div id="newFeed">
-        <div class="new-empty"><b>ΠΚΑ</b><p>See our latest posts on Instagram.</p><a class="btn btn-gold" href="https://www.instagram.com/utcpike" target="_blank" rel="noopener">Open @utcpike</a></div>
+        <div class="new-empty"><img src="logo.svg" alt="" width="96" height="94"><p>See our latest posts on Instagram.</p><a class="btn btn-gold" href="https://www.instagram.com/utcpike" target="_blank" rel="noopener">Open @utcpike</a></div>
       </div>
     </div>
   </section>
