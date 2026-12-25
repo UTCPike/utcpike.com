@@ -1,21 +1,21 @@
 {
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "term": "2026-2027",
   "source": "",
   "officers": [
-    { "position": "President", "name": "Max Kidd", "instagram": "", "phone": "" },
-    { "position": "External Vice President", "name": "Chris Martin", "instagram": "", "phone": "" },
-    { "position": "Internal Vice President", "name": "Preston Smith", "instagram": "", "phone": "" },
-    { "position": "Secretary", "name": "Chandler Harlan", "instagram": "", "phone": "" },
-    { "position": "Treasurer", "name": "Brody Miller", "instagram": "", "phone": "" },
-    { "position": "Sergeant at Arms", "name": "Kessler Cameron", "instagram": "", "phone": "" },
-    { "position": "New Member Educator", "name": "Triton Parker", "instagram": "", "phone": "" },
-    { "position": "Vice President of Membership Development", "name": "Collin Freedman", "instagram": "", "phone": "" },
-    { "position": "Recruitment Chairman", "name": "Brooks Gudger", "instagram": "brooksgudger", "phone": "(423) 637-4102" },
-    { "position": "Recruitment Chairman", "name": "Jackson Bourdon", "instagram": "jacksonbourdon_7", "phone": "(615) 603-1188" },
-    { "position": "Health and Safety", "name": "Cody Kennamore", "instagram": "", "phone": "" },
-    { "position": "Health and Safety", "name": "Colin Hoffman", "instagram": "", "phone": "" },
-    { "position": "Brother at Large", "name": "Luke Datz", "instagram": "", "phone": "" },
-    { "position": "House Manager", "name": "Judson Kilpatrick", "instagram": "", "phone": "" }
+    { "position": "President", "name": "Max Kidd", "photo": "exec/max-kidd.svg", "instagram": "", "phone": "" },
+    { "position": "External Vice President", "name": "Chris Martin", "photo": "exec/chris-martin.svg", "instagram": "", "phone": "" },
+    { "position": "Internal Vice President", "name": "Preston Smith", "photo": "exec/preston-smith.svg", "instagram": "", "phone": "" },
+    { "position": "Secretary", "name": "Chandler Harlan", "photo": "exec/chandler-harlan.svg", "instagram": "", "phone": "" },
+    { "position": "Treasurer", "name": "Brody Miller", "photo": "exec/brody-miller.svg", "instagram": "", "phone": "" },
+    { "position": "Sergeant at Arms", "name": "Kessler Cameron", "photo": "exec/kessler-cameron.svg", "instagram": "", "phone": "" },
+    { "position": "New Member Educator", "name": "Triton Parker", "photo": "exec/triton-parker.svg", "instagram": "", "phone": "" },
+    { "position": "Vice President of Membership Development", "name": "Collin Freedman", "photo": "exec/collin-freedman.svg", "instagram": "", "phone": "" },
+    { "position": "Recruitment Chairman", "name": "Brooks Gudger", "photo": "exec/brooks-gudger.svg", "instagram": "brooksgudger", "phone": "(423) 637-4102" },
+    { "position": "Recruitment Chairman", "name": "Jackson Bourdon", "photo": "exec/jackson-bourdon.svg", "instagram": "jacksonbourdon_7", "phone": "(615) 603-1188" },
+    { "position": "Health and Safety", "name": "Cody Kennamore", "photo": "exec/cody-kennamore.svg", "instagram": "", "phone": "" },
+    { "position": "Health and Safety", "name": "Colin Hoffman", "photo": "exec/colin-hoffman.svg", "instagram": "", "phone": "" },
+    { "position": "Brother at Large", "name": "Luke Datz", "photo": "exec/luke-datz.svg", "instagram": "", "phone": "" },
+    { "position": "House Manager", "name": "Judson Kilpatrick", "photo": "exec/judson-kilpatrick.svg", "instagram": "", "phone": "" }
   ]
 }
