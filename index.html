@@ -49,6 +49,7 @@ img{max-width:100%;display:block}
 a{color:inherit}
 button{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--utc-gold);outline-offset:3px;border-radius:4px}
+[hidden]{display:none!important}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .wrap{width:min(100% - 40px, var(--max));margin-inline:auto}
 h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.08;margin:0;color:var(--white)}
@@ -192,8 +193,26 @@ p{margin:0 0 1em;max-width:62ch}
 @media (min-width:860px){.trio-photos{grid-template-columns:repeat(4,1fr)}}
 .trio-photos .photo{aspect-ratio:1/1}
 
-/* Exec board */
+/* Exec board: photo carousel, or a list of names until every officer has a photo */
 .term{white-space:nowrap;color:var(--old-gold)}
+.exec-track{--card:min(64vw,250px);position:relative;display:flex;gap:16px;list-style:none;margin:6px 0 0;padding:10px calc(50% - var(--card) / 2) 16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.exec-track::-webkit-scrollbar{display:none}
+.exec-track:focus-visible{outline-offset:-3px}
+@media (min-width:860px){.exec-track{--card:260px;gap:22px}}
+.exec-card{flex:0 0 var(--card);scroll-snap-align:center;text-align:center;cursor:pointer;opacity:.45;transform:scale(.9);transition:opacity .35s ease, transform .35s ease}
+.exec-card.on{opacity:1;transform:none;cursor:default}
+.exec-photo{position:relative;aspect-ratio:4/5;border-radius:16px;overflow:hidden;background:var(--navy-deep);box-shadow:0 12px 26px rgba(0,0,0,.35)}
+.exec-photo img{width:100%;height:100%;object-fit:cover}
+.exec-photo img.missing{object-fit:contain;padding:26%}
+.exec-photo::after{content:"";position:absolute;inset:7px;border:2px dashed rgba(201,162,74,.8);border-radius:11px;pointer-events:none}
+.exec-card .exec-pos{margin:16px 0 4px}
+.exec-controls{display:flex;align-items:center;gap:14px;margin-top:4px}
+.exec-arrow{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:none;border:2px solid rgba(201,162,74,.6);color:var(--old-gold);cursor:pointer;transition:background-color .2s ease, color .2s ease, opacity .2s ease}
+.exec-arrow:hover{background:var(--old-gold);color:var(--navy-deep)}
+.exec-arrow:disabled{opacity:.3;cursor:default;background:none;color:var(--old-gold)}
+.exec-progress{flex:1;height:3px;border-radius:3px;background:rgba(201,162,74,.22);overflow:hidden}
+.exec-progress span{display:block;height:100%;width:0;background:var(--old-gold);transition:width .3s ease}
+.exec-count{flex:none;min-width:56px;text-align:center;font-weight:600;font-size:15px;color:var(--text-soft);font-variant-numeric:tabular-nums}
 .exec-grid{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 @media (min-width:860px){.exec-grid{grid-template-columns:repeat(4,1fr)}}
 .exec-grid li{border:2px dashed rgba(201,162,74,.45);border-radius:14px;padding:16px}
@@ -437,23 +456,34 @@ p{margin:0 0 1em;max-width:62ch}
 
   <section class="section knit seam" id="exec">
     <div class="wrap">
-      <h2>Exec board <span class="term" id="execTerm">2026-2027</span></h2>
-      <ul class="exec-grid" id="execGrid">
-        <li><span class="exec-pos">President</span><span class="exec-name">Max Kidd</span></li>
-        <li><span class="exec-pos">External Vice President</span><span class="exec-name">Chris Martin</span></li>
-        <li><span class="exec-pos">Internal Vice President</span><span class="exec-name">Preston Smith</span></li>
-        <li><span class="exec-pos">Secretary</span><span class="exec-name">Chandler Harlan</span></li>
-        <li><span class="exec-pos">Treasurer</span><span class="exec-name">Brody Miller</span></li>
-        <li><span class="exec-pos">Sergeant at Arms</span><span class="exec-name">Kessler Cameron</span></li>
-        <li><span class="exec-pos">New Member Educator</span><span class="exec-name">Triton Parker</span></li>
-        <li><span class="exec-pos">Vice President of Membership Development</span><span class="exec-name">Collin Freedman</span></li>
-        <li><span class="exec-pos">Recruitment Chairman</span><span class="exec-name">Brooks Gudger</span></li>
-        <li><span class="exec-pos">Recruitment Chairman</span><span class="exec-name">Jackson Bourdon</span></li>
-        <li><span class="exec-pos">Health and Safety</span><span class="exec-name">Cody Kennamore</span></li>
-        <li><span class="exec-pos">Health and Safety</span><span class="exec-name">Colin Hoffman</span></li>
-        <li><span class="exec-pos">Brother at Large</span><span class="exec-name">Luke Datz</span></li>
-        <li><span class="exec-pos">House Manager</span><span class="exec-name">Judson Kilpatrick</span></li>
+      <h2>Meet Our <span class="term" id="execTerm">2026-2027</span> Executive Board</h2>
+    </div>
+    <div id="execCarousel">
+      <ul class="exec-track" id="execTrack" tabindex="0" aria-label="Executive board">
+        <li class="exec-card"><div class="exec-photo"><img src="exec/max-kidd.svg" alt="" width="400" height="500" decoding="async"></div><span class="exec-pos">President</span><span class="exec-name">Max Kidd</span></li>
+        <li class="exec-card"><div class="exec-photo"><img src="exec/chris-martin.svg" alt="" width="400" height="500" decoding="async"></div><span class="exec-pos">External Vice President</span><span class="exec-name">Chris Martin</span></li>
+        <li class="exec-card"><div class="exec-photo"><img src="exec/preston-smith.svg" alt="" width="400" height="500" decoding="async"></div><span class="exec-pos">Internal Vice President</span><span class="exec-name">Preston Smith</span></li>
+        <li class="exec-card"><div class="exec-photo"><img src="exec/chandler-harlan.svg" alt="" width="400" height="500" decoding="async"></div><span class="exec-pos">Secretary</span><span class="exec-name">Chandler Harlan</span></li>
+        <li class="exec-card"><div class="exec-photo"><img src="exec/brody-miller.svg" alt="" width="400" height="500" decoding="async"></div><span class="exec-pos">Treasurer</span><span class="exec-name">Brody Miller</span></li>
+        <li class="exec-card"><div class="exec-photo"><img src="exec/kessler-cameron.svg" alt="" width="400" height="500" decoding="async"></div><span class="exec-pos">Sergeant at Arms</span><span class="exec-name">Kessler Cameron</span></li>
+        <li class="exec-card"><div class="exec-photo"><img src="exec/triton-parker.svg" alt="" width="400" height="500" decoding="async"></div><span class="exec-pos">New Member Educator</span><span class="exec-name">Triton Parker</span></li>
+        <li class="exec-card"><div class="exec-photo"><img src="exec/collin-freedman.svg" alt="" width="400" height="500" decoding="async"></div><span class="exec-pos">Vice President of Membership Development</span><span class="exec-name">Collin Freedman</span></li>
+        <li class="exec-card"><div class="exec-photo"><img src="exec/brooks-gudger.svg" alt="" width="400" height="500" decoding="async"></div><span class="exec-pos">Recruitment Chairman</span><span class="exec-name">Brooks Gudger</span></li>
+        <li class="exec-card"><div class="exec-photo"><img src="exec/jackson-bourdon.svg" alt="" width="400" height="500" decoding="async"></div><span class="exec-pos">Recruitment Chairman</span><span class="exec-name">Jackson Bourdon</span></li>
+        <li class="exec-card"><div class="exec-photo"><img src="exec/cody-kennamore.svg" alt="" width="400" height="500" decoding="async"></div><span class="exec-pos">Health and Safety</span><span class="exec-name">Cody Kennamore</span></li>
+        <li class="exec-card"><div class="exec-photo"><img src="exec/colin-hoffman.svg" alt="" width="400" height="500" decoding="async"></div><span class="exec-pos">Health and Safety</span><span class="exec-name">Colin Hoffman</span></li>
+        <li class="exec-card"><div class="exec-photo"><img src="exec/luke-datz.svg" alt="" width="400" height="500" decoding="async"></div><span class="exec-pos">Brother at Large</span><span class="exec-name">Luke Datz</span></li>
+        <li class="exec-card"><div class="exec-photo"><img src="exec/judson-kilpatrick.svg" alt="" width="400" height="500" decoding="async"></div><span class="exec-pos">House Manager</span><span class="exec-name">Judson Kilpatrick</span></li>
       </ul>
+      <div class="wrap exec-controls">
+        <button class="exec-arrow" type="button" id="execPrev" aria-label="Previous officer"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="exec-progress" aria-hidden="true"><span id="execBar"></span></div>
+        <span class="exec-count" id="execCount">1 / 14</span>
+        <button class="exec-arrow" type="button" id="execNext" aria-label="Next officer"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </div>
+    <div class="wrap">
+      <ul class="exec-grid" id="execGrid" hidden></ul>
     </div>
   </section>
 
@@ -638,6 +668,49 @@ const swipeNote = document.getElementById("swipeNote");
 swipeNote.addEventListener("click", () => timeline.scrollBy({ left: timeline.clientWidth * 0.8, behavior: reduceMotion ? "auto" : "smooth" }));
 timeline.addEventListener("scroll", () => swipeNote.classList.toggle("done", timeline.scrollLeft + timeline.clientWidth >= timeline.scrollWidth - 8), {passive:true});
 
+/* Exec board carousel: swipe, arrows, keyboard, or tap a card to bring it to the middle */
+const execTrack = document.getElementById("execTrack");
+const execPrev = document.getElementById("execPrev");
+const execNext = document.getElementById("execNext");
+let execIndex = 0, execTick = 0;
+const execCards = () => [...execTrack.children];
+function execCenter(i) {
+  const cards = execCards();
+  const card = cards[Math.max(0, Math.min(i, cards.length - 1))];
+  if (card) execTrack.scrollTo({ left: card.offsetLeft - (execTrack.clientWidth - card.offsetWidth) / 2, behavior: reduceMotion ? "auto" : "smooth" });
+}
+function execUpdate() {
+  execTick = 0;
+  const cards = execCards();
+  if (!cards.length) return;
+  const mid = execTrack.scrollLeft + execTrack.clientWidth / 2;
+  let best = 0, gap = Infinity;
+  cards.forEach((c, i) => { const d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid); if (d < gap) { gap = d; best = i; } });
+  execIndex = best;
+  cards.forEach((c, i) => c.classList.toggle("on", i === best));
+  document.getElementById("execCount").textContent = `${best + 1} / ${cards.length}`;
+  document.getElementById("execBar").style.width = `${(best + 1) / cards.length * 100}%`;
+  execPrev.disabled = best === 0;
+  execNext.disabled = best === cards.length - 1;
+}
+function execPhotoFallback(img) {
+  img.addEventListener("error", () => { img.src = "logo.svg"; img.classList.add("missing"); }, { once: true });
+}
+execTrack.addEventListener("scroll", () => { if (!execTick) execTick = requestAnimationFrame(execUpdate); }, { passive: true });
+window.addEventListener("resize", execUpdate);
+execPrev.addEventListener("click", () => execCenter(execIndex - 1));
+execNext.addEventListener("click", () => execCenter(execIndex + 1));
+execTrack.addEventListener("click", e => {
+  const card = e.target.closest(".exec-card");
+  if (card && !card.classList.contains("on")) execCenter(execCards().indexOf(card));
+});
+execTrack.addEventListener("keydown", e => {
+  if (e.key === "ArrowRight") { e.preventDefault(); execCenter(execIndex + 1); }
+  if (e.key === "ArrowLeft") { e.preventDefault(); execCenter(execIndex - 1); }
+});
+execTrack.querySelectorAll("img").forEach(execPhotoFallback);
+execUpdate();
+
 /* FAQ */
 document.querySelectorAll(".faq-q").forEach(q => {
   q.addEventListener("click", () => q.setAttribute("aria-expanded", q.getAttribute("aria-expanded") !== "true"));
@@ -720,14 +793,28 @@ function applyOfficers(data) {
   if (!list.length) return;
   if (data.term) document.getElementById("execTerm").textContent = data.term;
 
+  // Photo carousel only when every officer has a photo; otherwise just the names
+  const withPhotos = list.every(o => o.photo);
+  document.getElementById("execCarousel").hidden = !withPhotos;
   const grid = document.getElementById("execGrid");
-  grid.innerHTML = "";
+  grid.hidden = withPhotos;
+  const target = withPhotos ? execTrack : grid;
+  target.innerHTML = "";
   list.forEach(o => {
-    const li = el("li");
+    const li = el("li", withPhotos ? "exec-card" : null);
+    if (withPhotos) {
+      const frame = el("div", "exec-photo");
+      const im = el("img");
+      im.src = o.photo; im.alt = ""; im.width = 400; im.height = 500; im.decoding = "async";
+      execPhotoFallback(im);
+      frame.appendChild(im);
+      li.appendChild(frame);
+    }
     li.appendChild(el("span", "exec-pos", o.position));
     li.appendChild(el("span", "exec-name", o.name));
-    grid.appendChild(li);
+    target.appendChild(li);
   });
+  if (withPhotos) { execTrack.scrollLeft = 0; execUpdate(); }
 
   const chairs = list.filter(o => /recruit|rush/i.test(o.position));
   if (!chairs.length) return;
