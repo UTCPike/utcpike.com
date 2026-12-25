@@ -56,7 +56,7 @@ What to search for:
 
 - **Awards and facts:** `Recognized for results`
 - **Rush steps and questions:** `How to rush PIKE`
-- **Recruitment email:** `recruitmentchairdeltaepsilon@gmail.com` (it appears in a few places; change every one)
+- **Recruitment email:** `recruitment@utcpike.com` (it appears in a few places; change every one)
 - **House address:** `1117 E. 11th St.` (it appears twice)
 
 ## Run the Instagram check now
@@ -71,5 +71,6 @@ Give them the sign-ins for:
 - this GitHub account (UTCPike)
 - Behold
 - Spaceship (the domain, currently in Jack Barnes's account)
+- PurelyMail (the @utcpike.com email; the president@ mailbox is the admin)
 
 The Gemini key lives in the chapter Gmail's Google AI Studio, so it comes with the Gmail.
