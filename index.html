@@ -98,8 +98,6 @@ p{margin:0 0 1em;max-width:62ch}
 .chapter{font-family:var(--display);color:var(--old-gold);font-size:clamp(22px,5vw,34px);margin:22px auto 8px;max-width:none}
 .school{font-size:clamp(17px,4vw,20px);color:var(--text);margin:0 auto 28px}
 .hero-ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.tilt-hint{font-size:14px;color:var(--text-soft);margin:22px auto 0}
-@media (hover:hover){.tilt-hint{display:none}}
 
 /* Buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;line-height:1.2;min-height:50px;padding:0 24px;border-radius:999px;font-weight:600;font-size:17px;text-decoration:none;cursor:pointer;transition:transform .12s ease, background-color .2s ease, color .2s ease, border-color .2s ease}
@@ -195,17 +193,16 @@ p{margin:0 0 1em;max-width:62ch}
 .trio-photos .photo{aspect-ratio:1/1}
 
 /* Exec board */
+.term{white-space:nowrap;color:var(--old-gold)}
 .exec-grid{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 @media (min-width:860px){.exec-grid{grid-template-columns:repeat(4,1fr)}}
 .exec-grid li{border:2px dashed rgba(201,162,74,.45);border-radius:14px;padding:16px}
 .exec-pos{display:block;font-weight:600;font-size:14px;line-height:1.3;color:var(--old-gold);margin-bottom:6px}
 .exec-name{display:block;font-family:var(--display);font-size:clamp(18px,4.6vw,22px);line-height:1.15;color:var(--white)}
-.exec-note{font-size:15px;color:var(--text-soft);margin:18px 0 0}
-.exec-note a{color:var(--text)}
 
 /* Section header with a button */
 .ig-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px;margin-bottom:24px}
-.ig-head p{margin:0;color:var(--text-soft)}
+.ig-head h2{margin:0}
 
 /* Rush on white */
 .paper{background:var(--white);color:var(--ink)}
@@ -311,7 +308,6 @@ p{margin:0 0 1em;max-width:62ch}
         <a class="btn btn-gold" href="#about">See what we're about</a>
         <a class="btn btn-line" href="#new">What's new</a>
       </div>
-      <p class="tilt-hint">Drag the logo</p>
     </div>
   </section>
 
@@ -329,10 +325,7 @@ p{margin:0 0 1em;max-width:62ch}
   <section class="section knit seam" id="new">
     <div class="wrap">
       <div class="ig-head">
-        <div>
-          <h2>What's new</h2>
-          <p>Straight from @utcpike. When we post, it shows up here.</p>
-        </div>
+        <h2>What's new</h2>
         <a class="btn btn-line" href="https://www.instagram.com/utcpike" target="_blank" rel="noopener">Follow @utcpike</a>
       </div>
       <div id="newFeed">
@@ -444,13 +437,23 @@ p{margin:0 0 1em;max-width:62ch}
 
   <section class="section knit seam" id="exec">
     <div class="wrap">
-      <h2>Exec board</h2>
+      <h2>Exec board <span class="term" id="execTerm">2026-2027</span></h2>
       <ul class="exec-grid" id="execGrid">
         <li><span class="exec-pos">President</span><span class="exec-name">Max Kidd</span></li>
+        <li><span class="exec-pos">External Vice President</span><span class="exec-name">Chris Martin</span></li>
+        <li><span class="exec-pos">Internal Vice President</span><span class="exec-name">Preston Smith</span></li>
+        <li><span class="exec-pos">Secretary</span><span class="exec-name">Chandler Harlan</span></li>
+        <li><span class="exec-pos">Treasurer</span><span class="exec-name">Brody Miller</span></li>
+        <li><span class="exec-pos">Sergeant at Arms</span><span class="exec-name">Kessler Cameron</span></li>
+        <li><span class="exec-pos">New Member Educator</span><span class="exec-name">Triton Parker</span></li>
+        <li><span class="exec-pos">Vice President of Membership Development</span><span class="exec-name">Collin Freedman</span></li>
         <li><span class="exec-pos">Recruitment Chairman</span><span class="exec-name">Brooks Gudger</span></li>
         <li><span class="exec-pos">Recruitment Chairman</span><span class="exec-name">Jackson Bourdon</span></li>
+        <li><span class="exec-pos">Health and Safety</span><span class="exec-name">Cody Kennamore</span></li>
+        <li><span class="exec-pos">Health and Safety</span><span class="exec-name">Colin Hoffman</span></li>
+        <li><span class="exec-pos">Brother at Large</span><span class="exec-name">Luke Datz</span></li>
+        <li><span class="exec-pos">House Manager</span><span class="exec-name">Judson Kilpatrick</span></li>
       </ul>
-      <p class="exec-note" id="execNote">This updates on its own when we announce new officers on @utcpike.</p>
     </div>
   </section>
 
@@ -496,10 +499,6 @@ p{margin:0 0 1em;max-width:62ch}
             <div class="faq-item">
               <button class="faq-q" aria-expanded="false">Where is the chapter house?<span class="sign" aria-hidden="true"></span></button>
               <div class="faq-a"><div><p>1117 E. 11th St., Chattanooga, TN 37403. It's the only fraternity house on sorority row.</p></div></div>
-            </div>
-            <div class="faq-item">
-              <button class="faq-q" aria-expanded="false">I'm a parent. Who can I talk to?<span class="sign" aria-hidden="true"></span></button>
-              <div class="faq-a"><div><p id="parentAnswer">Call or text our recruitment chairmen, Brooks Gudger at <a href="tel:+14236374102">(423) 637-4102</a> or Jackson Bourdon at <a href="tel:+16156031188">(615) 603-1188</a>. You can also email <a href="mailto:recruitmentchairdeltaepsilon@gmail.com">recruitmentchairdeltaepsilon@gmail.com</a> or visit our <a href="https://deltaepsilon.pikes.org" target="_blank" rel="noopener">official chapter page</a>.</p></div></div>
             </div>
           </div>
         </div>
@@ -559,8 +558,8 @@ p{margin:0 0 1em;max-width:62ch}
 <script>
 // Settings the next webmaster may need to change
 // Officers and posts come from data/officers.json and data/posts.json, which a
-// GitHub Action refreshes from @utcpike every day. To fix a name by hand, edit
-// data/officers.json in GitHub.
+// GitHub Action refreshes from @utcpike every day. To fix a name or the exec
+// board year by hand, edit data/officers.json in GitHub.
 const CONFIG = {
   instagram: "utcpike"
 };
@@ -719,6 +718,7 @@ function renderPhotos(posts) {
 function applyOfficers(data) {
   const list = (data && Array.isArray(data.officers)) ? data.officers.filter(o => o.name && o.position) : [];
   if (!list.length) return;
+  if (data.term) document.getElementById("execTerm").textContent = data.term;
 
   const grid = document.getElementById("execGrid");
   grid.innerHTML = "";
@@ -728,12 +728,6 @@ function applyOfficers(data) {
     li.appendChild(el("span", "exec-name", o.name));
     grid.appendChild(li);
   });
-  if (data.source) {
-    const note = document.getElementById("execNote");
-    note.textContent = "From our latest officer announcement on ";
-    note.appendChild(link(data.source, "@" + CONFIG.instagram, true));
-    note.append(".");
-  }
 
   const chairs = list.filter(o => /recruit|rush/i.test(o.position));
   if (!chairs.length) return;
@@ -753,25 +747,6 @@ function applyOfficers(data) {
   const handles = chairs.map(c => c.instagram).filter(Boolean);
   const pick = handles.length ? handles[Math.floor(Math.random() * handles.length)] : CONFIG.instagram;
   document.querySelectorAll(".dm-chair").forEach(a => { a.href = `https://ig.me/m/${pick}`; });
-
-  const parent = document.getElementById("parentAnswer");
-  const withPhone = chairs.filter(c => c.phone);
-  parent.textContent = "";
-  if (withPhone.length) {
-    parent.append("Call or text our recruitment chairmen, ");
-    withPhone.forEach((c, i) => {
-      if (i) parent.append(i === withPhone.length - 1 ? " or " : ", ");
-      parent.append(`${c.name} at `);
-      parent.appendChild(link(telHref(c.phone), c.phone));
-    });
-    parent.append(". You can also email ");
-  } else {
-    parent.append(`Reach out to our recruitment chairmen, ${chairs.map(c => c.name).join(" and ")}, or email `);
-  }
-  parent.appendChild(link("mailto:recruitmentchairdeltaepsilon@gmail.com", "recruitmentchairdeltaepsilon@gmail.com"));
-  parent.append(" or visit our ");
-  parent.appendChild(link("https://deltaepsilon.pikes.org", "official chapter page", true));
-  parent.append(".");
 }
 
 async function getJSON(url) {
