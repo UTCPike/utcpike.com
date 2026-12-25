@@ -4,41 +4,55 @@ The website for Pi Kappa Alpha, Delta Epsilon Chapter at UTC.
 
 ## How it works
 
-- The whole site is one file: `index.html`.
-- It's hosted free on GitHub Pages. Anything saved to this repository goes live on utcpike.com within a few minutes.
+- The page is `index.html`. It's hosted free on GitHub Pages, and anything saved here goes live on utcpike.com within a few minutes.
 - The domain is registered at Spaceship. Renew it every year so the site stays up.
-- The Instagram grid fills itself from @utcpike through a free Behold feed. You don't need to touch the website when the chapter posts.
+- The site runs off @utcpike. Twice a day, a free GitHub program (Actions tab, "Update from Instagram") checks the chapter's Instagram:
+  - New posts and photos go into **What's new** and the photos around the site (saved in `media/` and `data/posts.json`).
+  - When a post announces new officers, Google's Gemini AI reads the graphic and caption and updates the **Exec board**, the **recruitment chairmen** and the **DM buttons** (saved in `data/officers.json`).
+- You don't need to touch the website when the chapter posts.
 
-## Common updates (you can do these from your phone)
+## Accounts it uses
+
+- **Behold** (behold.so): connects @utcpike and gives the JSON feed link. That link is saved in GitHub under Settings > Secrets and variables > Actions > **Variables** as `BEHOLD_FEED_URL`.
+- **Google AI Studio** (aistudio.google.com): the free Gemini key. It's saved under Settings > Secrets and variables > Actions > **Secrets** as `GEMINI_API_KEY`.
+- @utcpike must stay a Professional Instagram account for Behold to work.
+
+## Getting officer posts read correctly
+
+The AI reads names off the graphic, so a normal announcement graphic works. It helps if the caption tags each person (for example `Recruitment Chairman: @brooksgudger`), because that's how the DM buttons learn whose inbox to open. Phone numbers only show up on the site if they're written in the post.
+
+If the AI ever gets a name wrong, fix it by hand: open `data/officers.json`, tap the pencil, change the name, and tap **Commit changes**. Each officer looks like this:
+
+```
+{ "position": "Recruitment Chairman", "name": "Brooks Gudger", "instagram": "brooksgudger", "phone": "(423) 637-4102" }
+```
+
+Anyone whose position includes "Recruitment" shows up in the rush box, and the DM buttons pick one of them at random. `data/ai-log.json` shows what the AI decided for each post.
+
+## Other quick edits (you can do these from your phone)
 
 1. Sign in to GitHub with the chapter account and open this repository.
 2. Tap `index.html`, then tap the pencil icon to edit.
-3. Search the page for the words you want to change, change them, and tap **Commit changes**.
-4. Wait a few minutes and refresh utcpike.com.
+3. Search for the words you want to change, change them, and tap **Commit changes**.
 
 What to search for:
 
-- **Awards and facts:** search for `Recognized for results`.
-- **Rush steps and questions:** search for `How to rush PIKE`.
-- **Recruitment email:** search for `recruitmentchairdeltaepsilon@gmail.com` (it appears in a few places; change every one).
-- **Chairmen's names:** search for `recruitment chairmen`.
-- **House address:** search for `1117 E. 11th St.` (it appears twice).
+- **Awards and facts:** `Recognized for results`
+- **Rush steps and questions:** `How to rush PIKE`
+- **Recruitment email:** `recruitmentchairdeltaepsilon@gmail.com` (it appears in a few places; change every one)
+- **House address:** `1117 E. 11th St.` (it appears twice)
 
-## The Instagram feed
+## Run the Instagram check now
 
-Near the bottom of `index.html` there's a line like this:
-
-```
-beholdFeedUrl: ""
-```
-
-The link between the quotes comes from the chapter's Behold account (behold.so). If the Instagram grid ever goes blank, sign in to Behold and check that it's still connected to @utcpike.
+Actions tab > **Update from Instagram** > **Run workflow**.
 
 ## Handing off to the next webmaster
 
-Give them the sign-ins for these accounts:
+Give them the sign-ins for:
 
 - the chapter Gmail (externalvpdeltaepsilon@gmail.com)
-- this GitHub account
+- this GitHub account (UTCPike)
 - Behold
-- Spaceship (the domain)
+- Spaceship (the domain, currently in Jack Barnes's account)
+
+The Gemini key lives in the chapter Gmail's Google AI Studio, so it comes with the Gmail.
