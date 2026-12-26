@@ -115,6 +115,7 @@ p{margin:0 0 1em;max-width:62ch}
 .intro-grid{display:grid;gap:8px}
 @media (min-width:860px){.intro-grid{grid-template-columns:5fr 7fr;gap:56px;align-items:start}}
 .intro-grid p:last-child{margin-bottom:0}
+.intro-link{color:var(--utc-gold);font-weight:600;text-underline-offset:3px}
 
 /* Awards as sewn patches */
 .patches{display:grid;grid-template-columns:1fr;gap:12px;margin:0;padding:0;list-style:none}
@@ -260,9 +261,16 @@ p{margin:0 0 1em;max-width:62ch}
 @media (min-width:900px){.rush-cta .actions{justify-items:start}}
 .rush-cta .actions .btn{padding:8px 18px;border-radius:16px}
 .rush-cta .btn-line{color:var(--old-gold-pale);border-color:rgba(234,219,176,.6)}
-.chairs{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:14px;position:relative}
-.chairs li{display:grid;gap:2px;font-weight:600;font-size:18px;color:var(--white)}
-.chair-links{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:17px}
+.chairs{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:480px;position:relative}
+.chair{display:flex;flex-direction:column;min-width:0}
+.chair-photo{position:relative;aspect-ratio:4/5;margin-bottom:12px;border-radius:14px;overflow:hidden;background:var(--garnet-deep);box-shadow:0 10px 22px rgba(0,0,0,.3)}
+.chair-photo img{width:100%;height:100%;object-fit:cover}
+.chair-photo img.missing{object-fit:contain;padding:24%}
+.chair-photo::after{content:"";position:absolute;inset:6px;border:2px dashed rgba(201,162,74,.8);border-radius:10px;pointer-events:none}
+.chair-name{font-family:var(--display);font-size:clamp(18px,4.6vw,22px);line-height:1.15;color:var(--white)}
+.chair-town{margin-top:4px;font-size:15px;color:var(--old-gold-pale)}
+.chair-links{display:flex;flex-direction:column;gap:2px;margin-top:8px;font-weight:600;font-size:15px;overflow-wrap:anywhere}
+@media (min-width:900px){.chair-links{font-size:16px}}
 .paper .rush-cta .chairs a{color:var(--utc-gold);text-decoration:underline;text-underline-offset:3px}
 @media (min-width:900px){.rush-cta{grid-template-columns:1.2fr 1fr;align-items:center;padding:40px}}
 
@@ -337,7 +345,7 @@ p{margin:0 0 1em;max-width:62ch}
       <h2>Who we are</h2>
       <div>
         <p>The Delta Epsilon Chapter of Pi Kappa Alpha is defined by results, not claims. We're the largest chapter at UTC and one of its most established fraternities, built on strong alumni traditions and decades of campus leadership.</p>
-        <p>If you want brothers who push you in the classroom, show up for you on the field and stay your friends long after graduation, you're in the right place.</p>
+        <p>If you want brothers who push you in the classroom, show up for you on the field and stay your friends long after graduation, <a class="intro-link" href="#rush">see if PIKE is the place for you.</a></p>
         <div class="about-photos" id="aboutPhotos"></div>
       </div>
     </div>
@@ -543,12 +551,12 @@ p{margin:0 0 1em;max-width:62ch}
           <h3>Interested in rushing?</h3>
           <p>DM one of our recruitment chairmen. He'll tell you what's coming up and get you connected with the guys.</p>
           <ul class="chairs" id="chairsList">
-            <li><span class="chair-name">Brooks Gudger</span><span class="chair-links"><a href="https://ig.me/m/brooksgudger">@brooksgudger</a><a href="tel:+14236374102">(423) 637-4102</a></span></li>
-            <li><span class="chair-name">Jackson Bourdon</span><span class="chair-links"><a href="https://ig.me/m/jacksonbourdon_7">@jacksonbourdon_7</a><a href="tel:+16156031188">(615) 603-1188</a></span></li>
+            <li class="chair"><div class="chair-photo"><img src="exec/brooks-gudger.svg" alt="" width="400" height="500" loading="lazy"></div><span class="chair-name">Brooks Gudger</span><span class="chair-town">From Jasper, TN</span><span class="chair-links"><a href="tel:+14236374102">(423) 637-4102</a><a href="https://ig.me/m/brooksgudger">@brooksgudger</a></span></li>
+            <li class="chair"><div class="chair-photo"><img src="exec/jackson-bourdon.svg" alt="" width="400" height="500" loading="lazy"></div><span class="chair-name">Jackson Bourdon</span><span class="chair-town">From Spring Hill, TN</span><span class="chair-links"><a href="tel:+16156031188">(615) 603-1188</a><a href="https://ig.me/m/jacksonbourdon_7">@jacksonbourdon_7</a></span></li>
           </ul>
         </div>
         <div class="actions">
-          <a class="btn btn-gold dm-chair" href="https://ig.me/m/brooksgudger">DM one of our recruitment chairmen</a>
+          <a class="btn btn-gold dm-chair" href="https://ig.me/m/brooksgudger">Contact our rush chair</a>
           <a class="btn btn-line" href="https://linktr.ee/PIKEUTC" target="_blank" rel="noopener">Interest form and all our links</a>
           <a class="btn btn-line" href="mailto:recruitment@utcpike.com">Email recruitment</a>
         </div>
@@ -564,7 +572,7 @@ p{margin:0 0 1em;max-width:62ch}
       </div>
       <div>
         <h3>Parents and families</h3>
-        <p>Learn more about the chapter and Pi Kappa Alpha on our <a href="https://deltaepsilon.pikes.org" target="_blank" rel="noopener">official chapter page</a>, or email <a href="mailto:recruitment@utcpike.com">recruitment</a>.</p>
+        <p>Questions about the chapter or Pi Kappa Alpha? Email <a href="mailto:recruitment@utcpike.com">recruitment@utcpike.com</a>.</p>
       </div>
     </div>
   </section>
@@ -573,7 +581,7 @@ p{margin:0 0 1em;max-width:62ch}
 <footer class="footer">
   <div class="wrap footer-grid">
     <p>Pi Kappa Alpha, Delta Epsilon Chapter<br>1117 E. 11th St., Chattanooga, TN 37403</p>
-    <p><a href="https://www.instagram.com/utcpike" target="_blank" rel="noopener">Instagram @utcpike</a><br><a href="https://linktr.ee/PIKEUTC" target="_blank" rel="noopener">All our links (Linktree)</a><br><a href="mailto:recruitment@utcpike.com">recruitment@utcpike.com</a><br><a href="https://deltaepsilon.pikes.org" target="_blank" rel="noopener">Official chapter page</a></p>
+    <p><a href="https://www.instagram.com/utcpike" target="_blank" rel="noopener">Instagram @utcpike</a><br><a href="https://linktr.ee/PIKEUTC" target="_blank" rel="noopener">All our links (Linktree)</a><br><a href="mailto:recruitment@utcpike.com">recruitment@utcpike.com</a></p>
   </div>
 </footer>
 
@@ -827,11 +835,19 @@ function applyOfficers(data) {
   const ul = document.getElementById("chairsList");
   ul.innerHTML = "";
   chairs.forEach(c => {
-    const li = el("li");
+    const li = el("li", "chair");
+    const frame = el("div", "chair-photo");
+    const im = el("img");
+    im.src = c.photo || "logo.svg"; im.alt = ""; im.width = 400; im.height = 500; im.loading = "lazy";
+    if (!c.photo) im.classList.add("missing");
+    execPhotoFallback(im);
+    frame.appendChild(im);
+    li.appendChild(frame);
     li.appendChild(el("span", "chair-name", c.name));
+    if (c.hometown) li.appendChild(el("span", "chair-town", "From " + c.hometown));
     const links = el("span", "chair-links");
-    if (c.instagram) links.appendChild(link(`https://ig.me/m/${c.instagram}`, "@" + c.instagram));
     if (c.phone) links.appendChild(link(telHref(c.phone), c.phone));
+    if (c.instagram) links.appendChild(link(`https://ig.me/m/${c.instagram}`, "@" + c.instagram));
     if (links.childNodes.length) li.appendChild(links);
     ul.appendChild(li);
   });
