@@ -17,6 +17,7 @@ The website for Pi Kappa Alpha, Delta Epsilon Chapter at UTC.
 - **Behold** (behold.so): connects @utcpike and gives the JSON feed link. That link is saved in GitHub under Settings > Secrets and variables > Actions > **Variables** as `BEHOLD_FEED_URL`.
 - **Google AI Studio** (aistudio.google.com): the free Gemini key. It's saved under Settings > Secrets and variables > Actions > **Secrets** as `GEMINI_API_KEY`.
 - @utcpike must stay a Professional Instagram account for Behold to work.
+- **FormSubmit** (formsubmit.co): sends the "Refer a future PIKE" form to recruitment@utcpike.com. There's no account. The first time the form is used, FormSubmit emails recruitment@utcpike.com an "Activate Form" button. Tap it once, and referrals start arriving.
 
 ## Getting officer posts read correctly
 
@@ -25,16 +26,22 @@ The AI reads names off the graphic, so a normal announcement graphic works. It h
 If the AI ever gets a name wrong, fix it by hand: open `data/officers.json`, tap the pencil, change the name, and tap **Commit changes**. Each officer looks like this:
 
 ```
-{ "position": "Recruitment Chairman", "name": "Brooks Gudger", "photo": "exec/brooks-gudger.svg", "instagram": "brooksgudger", "phone": "(423) 637-4102" }
+{ "position": "Recruitment Chairman", "name": "Brooks Gudger", "photo": "exec/brooks-gudger.svg", "instagram": "brooksgudger", "phone": "(423) 637-4102", "hometown": "Jasper, TN" }
 ```
 
 The year next to the exec board is `"term"` at the top of the same file.
 
-Anyone whose position includes "Recruitment" shows up in the rush box, and the DM buttons pick one of them at random. `data/ai-log.json` shows what the AI decided for each post.
+Anyone whose position includes "Recruitment" shows up in the rush box with their photo, phone number and hometown, and the "Contact our rush chair" button picks one of them at random. Hometowns aren't in Instagram posts, so type them in by hand as `"hometown"`. The AI keeps a hometown as long as the same person stays on the board. `data/ai-log.json` shows what the AI decided for each post.
 
 If Gemini is busy when a post comes in, the post waits and gets read on the next run (up to 3 tries).
 
 To check that the AI still reads graphics correctly: Actions tab > **Update from Instagram** > **Run workflow**, check **Test the AI**, and tap **Run workflow**. Open the run and look for the `RESULT:` line. It reads a sample graphic of a made-up 2027-2028 board (drawn by `_tests/make-sample.py`) and changes nothing on the site.
+
+## Refer a future PIKE form
+
+The form near the bottom of the page emails each referral to recruitment@utcpike.com through FormSubmit. If a referral can't send (for example before the form is activated), the page offers to open an email with the referral filled in instead.
+
+To send referrals somewhere else, search `index.html` for `formsubmit.co/` (it appears twice) and change recruitment@utcpike.com to the new address in both. FormSubmit will email the new address an activation button.
 
 ## Exec board photos
 
