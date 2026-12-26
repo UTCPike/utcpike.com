@@ -279,6 +279,33 @@ p{margin:0 0 1em;max-width:62ch}
 @media (min-width:860px){.two-col{grid-template-columns:1fr 1fr;gap:72px}}
 .two-col h3{font-size:clamp(22px,5vw,28px);color:var(--old-gold);margin-bottom:12px}
 .two-col p{margin:0}
+.refer-grid{display:grid;gap:36px}
+@media (min-width:900px){.refer-grid{grid-template-columns:5fr 7fr;gap:64px;align-items:start}}
+.refer-note{color:var(--text-soft);font-size:17px}
+.refer-form{position:relative;margin:0;padding:30px 22px;border-radius:18px;background:var(--white);color:var(--ink);display:grid;gap:26px}
+.refer-form::before{content:"";position:absolute;inset:8px;border:2px dashed rgba(201,162,74,.7);border-radius:12px;pointer-events:none}
+@media (min-width:600px){.refer-form{padding:36px 34px}}
+.refer-group{position:relative;margin:0;padding:0;border:0;min-width:0;display:grid;gap:16px}
+.refer-group legend{padding:0;margin-bottom:14px;font-family:var(--display);font-size:22px;line-height:1.1;color:var(--garnet)}
+.field-row{display:grid;gap:16px}
+@media (min-width:600px){.field-row{grid-template-columns:1fr 1fr;align-items:end}}
+.field{display:grid;gap:6px;min-width:0}
+.field label{font-weight:600;font-size:16px;color:var(--navy)}
+.field .opt{font-weight:400;color:var(--ink-soft)}
+.field input,.field select,.field textarea{width:100%;min-height:50px;padding:11px 14px;border:1px solid #BCC6D3;border-radius:12px;background:var(--white);color:var(--ink);font:inherit;font-size:17px}
+.field textarea{min-height:128px;resize:vertical}
+.field select{-webkit-appearance:none;appearance:none;padding-right:42px;background:var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%2313233A' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 16px center}
+.field input::placeholder,.field textarea::placeholder{color:#7D8A9C}
+.field input:focus-visible,.field select:focus-visible,.field textarea:focus-visible{border-color:var(--navy);border-radius:12px;outline-offset:1px}
+.refer-send{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+.refer-send p{margin:0;font-size:15px;color:var(--ink-soft)}
+.refer-send .btn:disabled{opacity:.7;cursor:wait}
+.refer-status{position:relative;margin:0;font-weight:600;font-size:17px}
+.refer-status:empty{display:none}
+.refer-status.ok{color:#1F6B3B}
+.refer-status.err{color:var(--garnet)}
+.refer-status a{color:var(--garnet)}
+.hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
 
 /* Footer */
 .footer{padding:40px 0 48px;border-top:var(--seam);font-size:16px;color:var(--text-soft);background:var(--navy-deep)}
@@ -317,6 +344,7 @@ p{margin:0 0 1em;max-width:62ch}
       <li><a href="#awards">Awards</a></li>
       <li><a href="#exec">Exec board</a></li>
       <li><a href="#rush">Rush</a></li>
+      <li><a href="#refer">Refer</a></li>
     </ul>
   </div>
 </header>
@@ -564,7 +592,49 @@ p{margin:0 0 1em;max-width:62ch}
     </div>
   </section>
 
-  <section class="section knit" id="alumni">
+  <section class="section knit seam" id="refer">
+    <div class="wrap refer-grid">
+      <div>
+        <h2>Refer a future PIKE</h2>
+        <p class="lede">Know a young man who's a scholar, leader, athlete and gentleman? Tell us about him. Your referral goes straight to our recruitment chairmen, and they'll reach out to him.</p>
+        <p class="refer-note">Brothers, alumni, parents, coaches and teachers can all send one. He doesn't need to know anyone in the chapter.</p>
+      </div>
+      <form class="refer-form" id="referForm" action="https://formsubmit.co/recruitment@utcpike.com" method="POST">
+        <input type="hidden" name="_subject" value="New PIKE referral from utcpike.com">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_next" value="https://www.utcpike.com/#refer">
+        <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+        <fieldset class="refer-group">
+          <legend>About him</legend>
+          <div class="field"><label for="rf-name">His name</label><input id="rf-name" name="His name" required autocomplete="off"></div>
+          <div class="field-row">
+            <div class="field"><label for="rf-phone">His phone <span class="opt">(optional)</span></label><input id="rf-phone" name="His phone" type="tel" inputmode="tel" autocomplete="off"></div>
+            <div class="field"><label for="rf-ig">His Instagram <span class="opt">(optional)</span></label><input id="rf-ig" name="His Instagram" placeholder="@username" autocapitalize="none" autocorrect="off" autocomplete="off"></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="rf-school">High school or hometown <span class="opt">(optional)</span></label><input id="rf-school" name="High school or hometown" autocomplete="off"></div>
+            <div class="field"><label for="rf-status">Where he is now <span class="opt">(optional)</span></label><select id="rf-status" name="Where he is now"><option value="">Choose one</option><option>Incoming freshman</option><option>Already at UTC</option><option>Transferring to UTC</option><option>Not sure</option></select></div>
+          </div>
+          <div class="field"><label for="rf-why">Why he'd make a great PIKE</label><textarea id="rf-why" name="Why he'd make a great PIKE" required placeholder="How he shows up as a scholar, leader, athlete or gentleman"></textarea></div>
+        </fieldset>
+        <fieldset class="refer-group">
+          <legend>About you</legend>
+          <div class="field-row">
+            <div class="field"><label for="rf-you">Your name</label><input id="rf-you" name="Your name" required autocomplete="name"></div>
+            <div class="field"><label for="rf-email">Your email</label><input id="rf-email" name="Your email" type="email" required autocomplete="email"></div>
+          </div>
+          <div class="field"><label for="rf-how">How you know him <span class="opt">(optional)</span></label><select id="rf-how" name="How you know him"><option value="">Choose one</option><option>Brother</option><option>Alumnus</option><option>Parent or family</option><option>Coach or teacher</option><option>Friend</option><option>Other</option></select></div>
+        </fieldset>
+        <div class="refer-send">
+          <button class="btn btn-gold" type="submit">Send referral</button>
+          <p>Goes to recruitment@utcpike.com</p>
+        </div>
+        <p class="refer-status" id="referStatus" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="section knit seam" id="alumni">
     <div class="wrap two-col">
       <div>
         <h3>Alumni</h3>
@@ -869,6 +939,46 @@ async function getJSON(url) {
 /* Until the live data loads, send DMs to one of the current chairmen */
 const fallbackHandles = ["brooksgudger", "jacksonbourdon_7"];
 document.querySelectorAll(".dm-chair").forEach(a => { a.href = `https://ig.me/m/${fallbackHandles[Math.floor(Math.random() * fallbackHandles.length)]}`; });
+
+/* Refer a future PIKE: sends to recruitment@utcpike.com through FormSubmit, with an email fallback */
+const referForm = document.getElementById("referForm");
+if (referForm) {
+  const referStatus = document.getElementById("referStatus");
+  const referPhone = document.getElementById("rf-phone");
+  const referIg = document.getElementById("rf-ig");
+  const referBtn = referForm.querySelector("button[type=submit]");
+  const needContact = () => referPhone.setCustomValidity(referPhone.value.trim() || referIg.value.trim() ? "" : "Add his phone number or Instagram so we can reach him.");
+  referPhone.addEventListener("input", needContact);
+  referIg.addEventListener("input", needContact);
+  referForm.addEventListener("submit", async e => {
+    e.preventDefault();
+    needContact();
+    if (!referForm.reportValidity()) return;
+    const data = Object.fromEntries(new FormData(referForm));
+    if (data._honey) return;
+    delete data._next;
+    data._subject = "PIKE referral: " + data["His name"];
+    data._replyto = data["Your email"];
+    referBtn.disabled = true; referBtn.textContent = "Sending...";
+    referStatus.className = "refer-status"; referStatus.textContent = "";
+    try {
+      const res = await fetch("https://formsubmit.co/ajax/recruitment@utcpike.com", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data) });
+      const out = await res.json();
+      if (!res.ok || String(out.success) !== "true") throw new Error(out.message || "Not sent");
+      referForm.reset();
+      referStatus.classList.add("ok");
+      referStatus.textContent = "Thanks. Your referral is on its way to our recruitment chairmen.";
+    } catch (err) {
+      const nl = String.fromCharCode(10);
+      const body = Object.keys(data).filter(k => !k.startsWith("_") && String(data[k]).trim()).map(k => k + ": " + data[k]).join(nl);
+      referStatus.classList.add("err");
+      referStatus.textContent = "That didn't send. ";
+      referStatus.appendChild(link("mailto:recruitment@utcpike.com?subject=" + encodeURIComponent(data._subject) + "&body=" + encodeURIComponent(body), "Email it to recruitment@utcpike.com instead."));
+    } finally {
+      referBtn.disabled = false; referBtn.textContent = "Send referral";
+    }
+  });
+}
 
 Promise.all([getJSON("data/posts.json"), getJSON("data/officers.json")]).then(([posts, officers]) => {
   renderPhotos(Array.isArray(posts) ? posts : []);
