@@ -64,7 +64,7 @@ What to search for:
 - **Awards and facts:** `Recognized for results`
 - **Rush steps and questions:** `How to rush PIKE`
 - **Recruitment email:** `recruitment@utcpike.com` (it appears in a few places; change every one)
-- **House address:** `1117 E. 11th St.` (it appears twice)
+- **House address:** `1117 E. 11th St.` (it appears three times)
 
 ## Run the Instagram check now
 
