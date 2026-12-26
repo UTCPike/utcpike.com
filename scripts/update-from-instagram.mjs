@@ -214,9 +214,10 @@ function mergeOfficers(current, found, scope, newBoard) {
   const prevByName = new Map((current.officers || []).map(o => [o.name.toLowerCase(), o]));
   // Keep a person's handle or phone if they were already on the board and the post left it out.
   // Keep their headshot too, except on a new board: then the site shows names until new photos are added.
+  // A hometown never changes, so keep it whenever the same person is listed again.
   const fresh = found.map(o => {
     const prev = prevByName.get(o.name.toLowerCase());
-    return { position: o.position, name: o.name, photo: newBoard ? "" : (prev?.photo || ""), instagram: o.instagram || prev?.instagram || "", phone: o.phone || prev?.phone || "" };
+    return { position: o.position, name: o.name, photo: newBoard ? "" : (prev?.photo || ""), instagram: o.instagram || prev?.instagram || "", phone: o.phone || prev?.phone || "", hometown: prev?.hometown || "" };
   });
   let officers;
   if (scope === "full_board") {
